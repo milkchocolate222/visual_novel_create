@@ -304,7 +304,8 @@ MonoBehaviour:
   - "\uD14C\uC2A4\uD2B8 666"
   - "\uD14C\uC2A4\uD2B8 777"
   - "\uD14C\uC2A4\uD2B8 888"
-  - "\uD14C\uC2A4\uD2B8 999"
+  - grezhtdrhtr
+  - grezhtdrhtr
   dialogue_count: 0
   typingSpeed: 0.025
 --- !u!1 &369427192
@@ -341,8 +342,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.000022888, y: 0}
-  m_SizeDelta: {x: 1516.8, y: 240}
+  m_AnchoredPosition: {x: 4.5676, y: 0}
+  m_SizeDelta: {x: 1435.335, y: 240}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &369427194
 MonoBehaviour:
@@ -421,7 +422,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -610, y: 217}
+  m_AnchoredPosition: {x: -550, y: 210}
   m_SizeDelta: {x: 336.1531, y: 109.6389}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &809643417
@@ -856,8 +857,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 960, y: 210}
-  m_SizeDelta: {x: 1603.6675, y: 326.5142}
+  m_AnchoredPosition: {x: 960, y: 180}
+  m_SizeDelta: {x: 1500, y: 320}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1698660607
 MonoBehaviour:
