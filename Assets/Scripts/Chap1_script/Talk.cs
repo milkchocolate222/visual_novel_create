@@ -14,6 +14,8 @@ public class DialogueLine
 {
     public string speaker;       // 말하는 사람 (예: "엘리시아"). 비워두면 나레이션(캐릭터 숨김)
     public string expression;    // 표정 이름 (예: "웃음"). 비워두면 기본 표정
+    [Tooltip("배경을 바꿀 때만 지정합니다. 비워 두면 기존 배경을 유지합니다.")]
+    public Sprite background;
     [TextArea(2, 4)]
     public string text;          // 대사 내용
 }
@@ -41,6 +43,7 @@ public class Talk : MonoBehaviour, IPointerDownHandler
     [Header("화면 연결")]
     public Text ScriptText_dialogue;
     public Text ScriptText_name;
+    public Image backgroundImage;
 
     [Header("캐릭터 목록 (말하는 사람 이름 → 오브젝트 연결)")]
     public CharacterEntry[] characters;
@@ -145,6 +148,22 @@ public class Talk : MonoBehaviour, IPointerDownHandler
     {
         DialogueLine line = lines[index];
         string speaker = line.speaker ?? "";
+
+        for (int backgroundIndex = index; backgroundIndex >= 0; backgroundIndex--)
+        {
+            Sprite background = lines[backgroundIndex].background;
+            if (background == null) continue;
+
+            if (backgroundImage != null)
+            {
+                backgroundImage.sprite = background;
+            }
+            else
+            {
+                Debug.LogWarning($"[대사] {backgroundIndex}번 대사에 배경이 지정되어 있지만 배경 Image가 연결되지 않았어요.");
+            }
+            break;
+        }
 
         ScriptText_name.text = speaker;
 
