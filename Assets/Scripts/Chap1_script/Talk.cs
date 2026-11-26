@@ -16,6 +16,10 @@ public class DialogueLine
     public string expression;    // 표정 이름 (예: "웃음"). 비워두면 기본 표정
     [Tooltip("배경을 바꿀 때만 지정합니다. 비워 두면 기존 배경을 유지합니다.")]
     public Sprite background;
+    [Tooltip("배경 전환 전에 현재 배경을 페이드 아웃합니다.")]
+    public bool fadeOut;
+    [Tooltip("새 배경을 페이드 인합니다.")]
+    public bool fadeIn;
     [TextArea(2, 4)]
     public string text;          // 대사 내용
 }
@@ -44,6 +48,8 @@ public class Talk : MonoBehaviour, IPointerDownHandler
     public Text ScriptText_dialogue;
     public Text ScriptText_name;
     public Image backgroundImage;
+    public SpriteRenderer backgroundSpriteRenderer;
+    public Image backgroundFadePanel;
 
     [Header("캐릭터 목록 (말하는 사람 이름 → 오브젝트 연결)")]
     public CharacterEntry[] characters;
@@ -58,7 +64,14 @@ public class Talk : MonoBehaviour, IPointerDownHandler
     public float typingSpeed = 0.05f; // 글자 출력 속도 (초 단위, 작을수록 빠름)
     private Coroutine typingCoroutine;
     private bool isTyping = false;
+    private bool isTransitioning = false;
     private string currentLine = "";  // 현재 출력 중인 전체 대사 저장용
+
+    [Header("배경 페이드 설정")]
+    [Min(0f)]
+    public float backgroundFadeDuration = 2f;
+    public AnimationCurve backgroundFadeCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
+    private Coroutine backgroundFadeCoroutine;
 
     [Header("저장 설정")]
     public string scriptId = "practice"; // 이 대사 스크립트의 이름표
@@ -100,6 +113,8 @@ public class Talk : MonoBehaviour, IPointerDownHandler
     // 입력(클릭/스페이스) 처리
     private void HandleInput()
     {
+        if (isTransitioning) return;
+
         // 1. 글자가 나오는 중일 때 클릭하면 문장을 바로 다 채움 (스킵)
         if (isTyping)
         {
@@ -123,15 +138,20 @@ public class Talk : MonoBehaviour, IPointerDownHandler
         shownIndex = dialogue_count;
         currentLine = lines[shownIndex].text;
 
-        // 캐릭터 / 이름 / 표정 적용
-        ApplyLine(shownIndex);
-
-        // 이전 타이핑 코루틴이 실행 중이라면 정지 후 새 대사 타이핑 시작
         if (typingCoroutine != null)
         {
             StopCoroutine(typingCoroutine);
+            typingCoroutine = null;
         }
-        typingCoroutine = StartCoroutine(TypeDialogue(currentLine));
+        if (backgroundFadeCoroutine != null)
+        {
+            StopCoroutine(backgroundFadeCoroutine);
+            backgroundFadeCoroutine = null;
+        }
+
+        ScriptText_dialogue.text = "";
+        isTransitioning = true;
+        backgroundFadeCoroutine = StartCoroutine(PresentLine(shownIndex));
 
         // 카운트 증가 및 초기화
         dialogue_count++;
@@ -142,28 +162,90 @@ public class Talk : MonoBehaviour, IPointerDownHandler
         }
     }
 
-    // 대사 한 줄에 적힌 내용대로 화면(이름, 캐릭터, 표정)을 맞춤
-    // → 저장 후 불러올 때도 이 함수 하나로 화면이 똑같이 복원됨
-    private void ApplyLine(int index)
+    private IEnumerator PresentLine(int index)
+    {
+        DialogueLine line = lines[index];
+        bool hasBackgroundTarget = line.background != null &&
+            (backgroundImage != null || backgroundSpriteRenderer != null);
+        bool fadeOut = hasBackgroundTarget && line.fadeOut;
+        bool fadeIn = hasBackgroundTarget && line.fadeIn;
+        bool animate = (fadeOut || fadeIn) && backgroundFadeDuration > 0f &&
+            backgroundFadePanel != null;
+
+        if (animate)
+        {
+            if (fadeOut)
+            {
+                yield return FadeBackgroundPanel(0f, 1f);
+            }
+            else
+            {
+                SetBackgroundFadeAlpha(1f);
+            }
+
+            ApplyLine(index, false, false);
+
+            if (fadeIn)
+            {
+                yield return FadeBackgroundPanel(1f, 0f);
+            }
+            else
+            {
+                SetBackgroundFadeAlpha(0f);
+            }
+        }
+        else
+        {
+            ApplyLine(index, false, true);
+        }
+
+        backgroundFadeCoroutine = null;
+        isTransitioning = false;
+        typingCoroutine = StartCoroutine(TypeDialogue(currentLine));
+    }
+
+    // 대사 한 줄에 적힌 내용대로 화면(배경, 이름, 캐릭터, 표정)을 맞춥니다.
+    // 저장 불러오기에서는 restoreBackground를 켜 이전에 지정한 배경을 복원합니다.
+    private void ApplyLine(int index, bool restoreBackground, bool clearFadePanel)
     {
         DialogueLine line = lines[index];
         string speaker = line.speaker ?? "";
 
-        for (int backgroundIndex = index; backgroundIndex >= 0; backgroundIndex--)
+        if (line.background != null)
         {
-            Sprite background = lines[backgroundIndex].background;
-            if (background == null) continue;
+            bool applied = backgroundImage != null || backgroundSpriteRenderer != null;
 
-            if (backgroundImage != null)
+            if (!applied)
             {
-                backgroundImage.sprite = background;
+                Debug.LogWarning($"[대사] {index}번 대사에 배경이 지정되어 있지만 배경 Image 또는 SpriteRenderer가 연결되지 않았어요.");
             }
             else
             {
-                Debug.LogWarning($"[대사] {backgroundIndex}번 대사에 배경이 지정되어 있지만 배경 Image가 연결되지 않았어요.");
+                SetBackgroundSprite(line.background);
+                SetBackgroundAlpha(1f);
             }
-            break;
         }
+        else if (restoreBackground)
+        {
+            for (int backgroundIndex = index; backgroundIndex >= 0; backgroundIndex--)
+            {
+                Sprite background = lines[backgroundIndex].background;
+                if (background == null) continue;
+
+                if (backgroundImage != null || backgroundSpriteRenderer != null)
+                {
+                    SetBackgroundSprite(background);
+                    SetBackgroundAlpha(1f);
+                }
+                else
+                {
+                    Debug.LogWarning($"[대사] {backgroundIndex}번 대사에 배경이 지정되어 있지만 배경 Image 또는 SpriteRenderer가 연결되지 않았어요.");
+                }
+                break;
+            }
+        }
+
+        if (clearFadePanel) SetBackgroundFadeAlpha(0f);
 
         ScriptText_name.text = speaker;
 
@@ -219,6 +301,57 @@ public class Talk : MonoBehaviour, IPointerDownHandler
         if (target != null) c.image.sprite = target;
     }
 
+    private IEnumerator FadeBackgroundPanel(float fromAlpha, float toAlpha)
+    {
+        SetBackgroundFadeAlpha(fromAlpha);
+        float elapsed = 0f;
+
+        while (elapsed < backgroundFadeDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / backgroundFadeDuration);
+            t = backgroundFadeCurve != null && backgroundFadeCurve.length > 0
+                ? backgroundFadeCurve.Evaluate(t)
+                : t;
+            SetBackgroundFadeAlpha(Mathf.Lerp(fromAlpha, toAlpha, t));
+            yield return null;
+        }
+
+        SetBackgroundFadeAlpha(toAlpha);
+    }
+
+    private void SetBackgroundSprite(Sprite background)
+    {
+        if (backgroundImage != null) backgroundImage.sprite = background;
+        if (backgroundSpriteRenderer != null) backgroundSpriteRenderer.sprite = background;
+    }
+
+    private void SetBackgroundAlpha(float alpha)
+    {
+        if (backgroundImage != null)
+        {
+            Color color = backgroundImage.color;
+            color.a = alpha;
+            backgroundImage.color = color;
+        }
+
+        if (backgroundSpriteRenderer != null)
+        {
+            Color color = backgroundSpriteRenderer.color;
+            color.a = alpha;
+            backgroundSpriteRenderer.color = color;
+        }
+    }
+
+    private void SetBackgroundFadeAlpha(float alpha)
+    {
+        if (backgroundFadePanel == null) return;
+
+        Color color = backgroundFadePanel.color;
+        color.a = alpha;
+        backgroundFadePanel.color = color;
+    }
+
     // 타이핑 중이면 문장을 바로 완성
     private void FinishTyping()
     {
@@ -262,6 +395,11 @@ public class Talk : MonoBehaviour, IPointerDownHandler
             yield break;
         }
 
+        while (isTransitioning)
+        {
+            yield return null;
+        }
+
         // 글자가 나오는 도중이면 먼저 문장을 완성시킨 뒤 저장
         FinishTyping();
 
@@ -300,7 +438,14 @@ public class Talk : MonoBehaviour, IPointerDownHandler
 
         // 진행 중이던 타이핑 중단
         if (typingCoroutine != null) StopCoroutine(typingCoroutine);
+        if (backgroundFadeCoroutine != null)
+        {
+            StopCoroutine(backgroundFadeCoroutine);
+            backgroundFadeCoroutine = null;
+        }
         isTyping = false;
+        isTransitioning = false;
+        SetBackgroundFadeAlpha(0f);
 
         // 상태 복원
         playTime = data.playTimeSeconds;
@@ -308,7 +453,7 @@ public class Talk : MonoBehaviour, IPointerDownHandler
         currentLine = lines[shownIndex].text;
 
         // 화면 복원: 캐릭터/이름/표정/대사를 즉시 표시 (타이핑 연출 없이)
-        ApplyLine(shownIndex);
+        ApplyLine(shownIndex, true, true);
         ScriptText_dialogue.text = currentLine;
 
         // 다음에 누르면 이어서 나올 대사 번호

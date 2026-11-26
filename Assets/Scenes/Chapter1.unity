@@ -292,42 +292,87 @@ MonoBehaviour:
   ScriptText_dialogue: {fileID: 369427194}
   ScriptText_name: {fileID: 2089391781}
   backgroundImage: {fileID: 0}
+  backgroundSpriteRenderer: {fileID: 2061453385}
+  backgroundFadePanel: {fileID: 343077769}
   characters:
-  - speaker: "\uC5D8\uB9AC\uC2DC\uC544"
+  - speaker: "\uCE90\uB9AD\uD1301"
     root: {fileID: 1429417591}
     image: {fileID: 1429417593}
-    expressions: []
-  - speaker: "\uBA54\uC774"
+    expressions:
+    - name: normal
+      sprite: {fileID: -1211959556307332672, guid: dfd7a5265aa7fcc44817522217230eb3, type: 3}
+    - name: happy
+      sprite: {fileID: -8205206974757689843, guid: f1ab7678232132d40b3bf6ed1d6c0d71, type: 3}
+  - speaker: "\uCE90\uB9AD\uD1302"
     root: {fileID: 1042446328}
     image: {fileID: 1042446330}
-    expressions: []
+    expressions:
+    - name: normal
+      sprite: {fileID: 3636462211462902405, guid: 11e818bec528c0841969450031650a30, type: 3}
+    - name: happy
+      sprite: {fileID: 532282208441007744, guid: 594b2bf89e77fee47abbeffdde645599, type: 3}
   - speaker: 
     root: {fileID: 0}
     image: {fileID: 0}
     expressions: []
   lines:
-  - speaker: "\uC5D8\uB9AC\uC2DC\uC544"
-    expression: 0
-    background: {fileID: 0}
+  - speaker: "\uCE90\uB9AD\uD1301"
+    expression: normal
+    background: {fileID: -8900182242864887497, guid: 09d2f19b61185724a96e1fa8c9b1b448, type: 3}
+    fadeOut: 0
+    fadeIn: 0
     text: "\uC548\uB155"
-  - speaker: "\uBA54\uC774"
-    expression: 0
+  - speaker: "\uCE90\uB9AD\uD1302"
+    expression: normal
     background: {fileID: 0}
+    fadeOut: 0
+    fadeIn: 0
     text: "\u314E\u3147"
-  - speaker: "\uBA54\uC774"
-    expression: 0
+  - speaker: "\uCE90\uB9AD\uD1302"
+    expression: happy
     background: {fileID: 0}
+    fadeOut: 0
+    fadeIn: 0
     text: "\u313B\u3134\u313B"
-  - speaker: "\uBA54\uC774"
-    expression: 0
-    background: {fileID: 0}
+  - speaker: "\uCE90\uB9AD\uD1301"
+    expression: happy
+    background: {fileID: 8957324059118975939, guid: 96e273c7def709742960a11fde1f4047, type: 3}
+    fadeOut: 1
+    fadeIn: 1
     text: "\u3139\u3134\u3147\u3141\u3139\u3147\u3134\u3139\u3147\u3134\u3141"
-  - speaker: "\uBA54\uC774"
-    expression: 0
+  - speaker: "\uCE90\uB9AD\uD1302"
+    expression: normal
     background: {fileID: 0}
+    fadeOut: 0
+    fadeIn: 0
     text: "\u3157\u314E\uB877\u3139\uC639\u3139\uD64D\u3139"
   dialogue_count: 0
-  typingSpeed: 0.05
+  typingSpeed: 0.075
+  backgroundFadeDuration: 1.5
+  backgroundFadeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   scriptId: practice
   quickSlot: 1
 --- !u!1 &369427192
@@ -497,7 +542,7 @@ GameObject:
   - component: {fileID: 1042446331}
   - component: {fileID: 1042446330}
   m_Layer: 0
-  m_Name: character_Mei
+  m_Name: character_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -674,7 +719,7 @@ GameObject:
   - component: {fileID: 1429417594}
   - component: {fileID: 1429417593}
   m_Layer: 0
-  m_Name: character_Elysia
+  m_Name: character_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
