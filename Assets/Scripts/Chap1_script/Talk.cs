@@ -54,11 +54,18 @@ public class Talk : MonoBehaviour, IPointerDownHandler
     [Header("캐릭터 목록 (말하는 사람 이름 → 오브젝트 연결)")]
     public CharacterEntry[] characters;
 
+    [Header("화면 표시 토글")]
+    public GameObject dialogueBox;
+    public GameObject uiMenu;
+    public GameObject settingButton;
+    public Button boxOnOffButton;
+
     [Header("대사 목록 (누가 / 어떤 표정 / 무슨 말)")]
     public DialogueLine[] lines;
 
     [Tooltip("다음에 나올 대사 번호")]
     public int dialogue_count = 0;
+    private bool isDialogueUIHidden = false;
 
     [Header("타이핑 설정")]
     public float typingSpeed = 0.05f; // 글자 출력 속도 (초 단위, 작을수록 빠름)
@@ -82,6 +89,7 @@ public class Talk : MonoBehaviour, IPointerDownHandler
 
     IEnumerator Start()
     {
+        BindDialogueUIToggle();
         yield return new WaitForSeconds(1.5f);
 
         // 대기 중에 불러오기를 했다면 첫 대사를 다시 띄우지 않음
@@ -89,6 +97,36 @@ public class Talk : MonoBehaviour, IPointerDownHandler
         {
             AdvanceDialogue();
         }
+    }
+
+    private void BindDialogueUIToggle()
+    {
+        if (dialogueBox == null) dialogueBox = GameObject.Find("Dialogue_box");
+        if (uiMenu == null) uiMenu = GameObject.Find("UI_Menu");
+        if (settingButton == null) settingButton = GameObject.Find("Setting");
+
+        if (boxOnOffButton == null)
+        {
+            GameObject buttonObject = GameObject.Find("Box_on_off");
+            if (buttonObject != null) boxOnOffButton = buttonObject.GetComponent<Button>();
+        }
+
+        if (boxOnOffButton == null)
+        {
+            Debug.LogWarning("[화면 토글] 'Box_on_off' 오브젝트에 Button 컴포넌트가 없어요.");
+            return;
+        }
+
+        for (int i = 0; i < boxOnOffButton.onClick.GetPersistentEventCount(); i++)
+        {
+            if (boxOnOffButton.onClick.GetPersistentTarget(i) == this &&
+                boxOnOffButton.onClick.GetPersistentMethodName(i) == nameof(ToggleDialogueUI))
+            {
+                return;
+            }
+        }
+
+        boxOnOffButton.onClick.AddListener(ToggleDialogueUI);
     }
 
     void Update()
@@ -108,6 +146,16 @@ public class Talk : MonoBehaviour, IPointerDownHandler
     public void OnPointerDown(PointerEventData data)
     {
         HandleInput();
+    }
+
+    public void ToggleDialogueUI()
+    {
+        isDialogueUIHidden = !isDialogueUIHidden;
+        bool isVisible = !isDialogueUIHidden;
+
+        if (dialogueBox != null) dialogueBox.SetActive(isVisible);
+        if (uiMenu != null) uiMenu.SetActive(isVisible);
+        if (settingButton != null) settingButton.SetActive(isVisible);
     }
 
     // 입력(클릭/스페이스) 처리
@@ -248,6 +296,7 @@ public class Talk : MonoBehaviour, IPointerDownHandler
         if (clearFadePanel) SetBackgroundFadeAlpha(0f);
 
         ScriptText_name.text = speaker;
+        SetCharacterVisibility(speaker);
 
         bool found = false;
         if (characters != null)
@@ -255,8 +304,6 @@ public class Talk : MonoBehaviour, IPointerDownHandler
             foreach (CharacterEntry c in characters)
             {
                 bool isSpeaker = speaker != "" && c.speaker == speaker;
-
-                if (c.root != null) c.root.SetActive(isSpeaker);
 
                 if (isSpeaker)
                 {
@@ -269,6 +316,21 @@ public class Talk : MonoBehaviour, IPointerDownHandler
         if (speaker != "" && !found)
         {
             Debug.LogWarning($"[대사] {index}번 대사의 '{speaker}'가 캐릭터 목록에 없어요. 이름이 같은지 확인해 주세요.");
+        }
+    }
+
+    private void SetCharacterVisibility(string speaker)
+    {
+        if (characters == null) return;
+
+        foreach (CharacterEntry character in characters)
+        {
+            if (character.root != null)
+            {
+                character.root.SetActive(
+                    !string.IsNullOrEmpty(speaker) &&
+                    character.speaker == speaker);
+            }
         }
     }
 

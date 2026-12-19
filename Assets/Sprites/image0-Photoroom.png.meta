@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 7d3198ac2dfe0bc4f832e4438a741f44
+guid: 0f3ede1cb6a52be428733809a4877a2c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5479076742853607376
-    second: Mei_0
+      213: 8061310893827771146
+    second: image0-Photoroom_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Mei_0
+      name: image0-Photoroom_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 100
         y: 0
-        width: 850
-        height: 1377
+        width: 980
+        height: 2233
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0304b155bb866f3b0800000000000000
-      internalID: -5479076742853607376
+      spriteID: a0b479a1c878fdf60800000000000000
+      internalID: 8061310893827771146
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Mei_0: -5479076742853607376
+      image0-Photoroom_0: 8061310893827771146
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 09d2f19b61185724a96e1fa8c9b1b448
+guid: 66555904be2cb054d8bc00b2a37b27d1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8900182242864887497
-    second: School1_0
+      213: 1953720465767828843
+    second: "\uD559\uAD50\uBCF5\uB3C4_0"
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: School1_0
+      name: "\uD559\uAD50\uBCF5\uB3C4_0"
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 240
-        height: 240
+        width: 1000
+        height: 563
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7398cc1c7633c7480800000000000000
-      internalID: -8900182242864887497
+      spriteID: b6d808099620d1b10800000000000000
+      internalID: 1953720465767828843
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      School1_0: -8900182242864887497
+      "\uD559\uAD50\uBCF5\uB3C4_0": 1953720465767828843
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
