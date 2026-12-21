@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 0f3ede1cb6a52be428733809a4877a2c
+guid: 43a4d5b099e67d048bd6e23735e77a22
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8061310893827771146
-    second: image0-Photoroom_0
+      213: -8196511436251796956
+    second: "\uBB34\uD45C\uC815-Photoroom_0"
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: image0-Photoroom_0
+      name: "\uBB34\uD45C\uC815-Photoroom_0"
       rect:
         serializedVersion: 2
-        x: 100
+        x: 42
         y: 0
-        width: 980
-        height: 2233
+        width: 1136
+        height: 2400
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a0b479a1c878fdf60800000000000000
-      internalID: 8061310893827771146
+      spriteID: 42ae8c49644204e80800000000000000
+      internalID: -8196511436251796956
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      image0-Photoroom_0: 8061310893827771146
+      "\uBB34\uD45C\uC815-Photoroom_0": -8196511436251796956
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

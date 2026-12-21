@@ -11,6 +11,7 @@ public class MainMenuButtonMove : MonoBehaviour
     public RectTransform ExitBtn;   // 종료 버튼
     public RectTransform MainMenuBtnGroup;   // 메인 메뉴 버튼 그룹
     public CanvasGroup dimBackground;    // 반투명 배경의 CanvasGroup
+    public Btn_move bookshelfEmpty;
 
     [Header("애니메이션 설정")]
     public float duration = 0.5f;        // 애니메이션 속도
@@ -35,6 +36,7 @@ public class MainMenuButtonMove : MonoBehaviour
 
         // 시작할 때 메인 메뉴 그룹은 화면 밖(오른쪽)에 가 있도록 초기화
         MainMenuBtnGroup.anchoredPosition = new Vector2(2500, 0);
+        if (bookshelfEmpty != null) bookshelfEmpty.Initialize();
         
         if (dimBackground != null)
         {
@@ -63,7 +65,7 @@ public class MainMenuButtonMove : MonoBehaviour
 
         PlayBtn.DOKill();
         MainMenuBtnGroup.DOKill();
-        if (dimBackground != null) dimBackground.DOKill();
+        if (bookshelfEmpty != null) bookshelfEmpty.KillTween();
 
         Sequence mySequence = DOTween.Sequence();
 
@@ -79,12 +81,12 @@ public class MainMenuButtonMove : MonoBehaviour
         // 2. 지정한 시간만큼 대기합니다.
         mySequence.AppendInterval(delayTime);
 
-        // 3. 메인 메뉴 그룹이 들어옴과 동시에 배경이 어두워집니다.
+        // 3. 챕터 버튼 그룹이 들어오고 책장도 함께 표시됩니다.
         mySequence.Append(MainMenuBtnGroup.DOAnchorPos(Vector2.zero, duration).SetEase(Ease.OutExpo));
         
-        if (dimBackground != null)
+        if (bookshelfEmpty != null)
         {
-            mySequence.Join(dimBackground.DOFade(1f, duration).SetEase(Ease.OutQuad));
+            mySequence.Join(bookshelfEmpty.MoveIn(duration));
         }
     }
 
@@ -95,16 +97,16 @@ public class MainMenuButtonMove : MonoBehaviour
 
         PlayBtn.DOKill();
         MainMenuBtnGroup.DOKill();
-        if (dimBackground != null) dimBackground.DOKill();
+        if (bookshelfEmpty != null) bookshelfEmpty.KillTween();
 
         Sequence backSequence = DOTween.Sequence();
 
-        // 1. 메인 메뉴 그룹이 화면 밖으로 나가고, 배경도 동시에 투명해짐
+        // 1. 챕터 버튼 그룹과 책장이 화면 밖으로 나갑니다.
         backSequence.Append(MainMenuBtnGroup.DOAnchorPos(new Vector2(2500, 0), duration).SetEase(Ease.InExpo));
 
-        if (dimBackground != null)
+        if (bookshelfEmpty != null)
         {
-            backSequence.Join(dimBackground.DOFade(0f, duration).SetEase(Ease.OutQuad));
+            backSequence.Join(bookshelfEmpty.MoveOut(duration));
         }
 
         // 2. 잠깐 대기 후

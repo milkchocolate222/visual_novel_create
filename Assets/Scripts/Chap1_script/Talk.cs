@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -74,17 +73,7 @@ public class Talk : MonoBehaviour, IPointerDownHandler
     public Font settingUIFont;
     public string mainMenuSceneName = "MainMenu";
 
-    private GameObject settingBackdrop;
-    private Slider volumeSlider;
-    private Slider resolutionSlider;
-    private Text volumeValueText;
-    private Text resolutionValueText;
-    private Button volumeToggleButton;
-    private Button resolutionToggleButton;
-    private GameObject volumeControls;
-    private GameObject resolutionControls;
-    private Resolution[] availableResolutions;
-    private int selectedResolutionIndex;
+    private SettingsPanelUI settingsPanelUI;
 
     [Header("대사 목록 (누가 / 어떤 표정 / 무슨 말)")]
     public DialogueLine[] lines;
@@ -146,43 +135,21 @@ public class Talk : MonoBehaviour, IPointerDownHandler
             settingMenuButton = settingButton.GetComponent<Button>();
         }
 
-        if (settingPanel == null && settingButton != null)
+        if (settingButton != null && settingMenuButton != null)
         {
-            settingPanel = CreateSettingPanel();
-        }
+            settingsPanelUI = GetComponent<SettingsPanelUI>();
+            if (settingsPanelUI == null) settingsPanelUI = gameObject.AddComponent<SettingsPanelUI>();
 
-        if (settingPanel != null)
-        {
-            if (settingPanelImage == null) settingPanelImage = settingPanel.GetComponent<Image>();
-            RectTransform panelRect = settingPanel.GetComponent<RectTransform>();
-            if (panelRect != null) panelRect.sizeDelta = settingPanelSize;
-
-            if (settingPanelImage != null)
-            {
-                settingPanelImage.sprite = settingPanelSprite;
-                settingPanelImage.color = settingPanelSprite != null
-                    ? Color.white
-                    : new Color(0.08f, 0.09f, 0.13f, 0.95f);
-                settingPanelImage.preserveAspect = true;
-            }
-
-            settingPanel.SetActive(false);
-        }
-
-        if (settingPanel != null && settingPanel.transform.Find("SettingsControlsRoot") == null)
-        {
-            CreateSettingControls();
-        }
-
-        if (settingPanel != null)
-        {
-            settingBackdrop = CreateSettingBackdrop();
-        }
-
-        if (settingMenuButton != null)
-        {
-            settingMenuButton.onClick.RemoveListener(ToggleSettingPanel);
-            settingMenuButton.onClick.AddListener(ToggleSettingPanel);
+            settingPanel = settingsPanelUI.Initialize(
+                settingMenuButton,
+                settingPanel,
+                settingPanelSize,
+                settingPanelSprite,
+                settingPanelImage,
+                settingUIFont,
+                "메인 메뉴로 나가기",
+                LoadMainMenu);
+            settingPanelImage = settingsPanelUI.PanelImage;
         }
 
         if (boxOnOffButton == null)
@@ -209,284 +176,6 @@ public class Talk : MonoBehaviour, IPointerDownHandler
         boxOnOffButton.onClick.AddListener(ToggleDialogueUI);
     }
 
-    private GameObject CreateSettingPanel()
-    {
-        GameObject panel = new GameObject("SettingPanel", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-        panel.transform.SetParent(settingButton.transform.parent, false);
-
-        RectTransform panelRect = panel.GetComponent<RectTransform>();
-        panelRect.anchorMin = new Vector2(0.5f, 0.5f);
-        panelRect.anchorMax = new Vector2(0.5f, 0.5f);
-        panelRect.anchoredPosition = Vector2.zero;
-
-        return panel;
-    }
-
-    private GameObject CreateSettingBackdrop()
-    {
-        GameObject backdrop = new GameObject("SettingBackdrop", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-        backdrop.transform.SetParent(settingPanel.transform.parent, false);
-
-        RectTransform backdropRect = backdrop.GetComponent<RectTransform>();
-        backdropRect.anchorMin = Vector2.zero;
-        backdropRect.anchorMax = Vector2.one;
-        backdropRect.offsetMin = Vector2.zero;
-        backdropRect.offsetMax = Vector2.zero;
-
-        Image backdropImage = backdrop.GetComponent<Image>();
-        backdropImage.color = new Color(0f, 0f, 0f, 0.4f);
-        backdropImage.raycastTarget = true;
-
-        backdrop.transform.SetSiblingIndex(settingPanel.transform.GetSiblingIndex());
-        settingPanel.transform.SetAsLastSibling();
-        backdrop.SetActive(false);
-        return backdrop;
-    }
-
-    private void CreateSettingControls()
-    {
-        GameObject controlsRoot = CreateUIObject("SettingsControlsRoot", settingPanel.transform);
-        RectTransform rootRect = controlsRoot.GetComponent<RectTransform>();
-        rootRect.anchorMin = new Vector2(0.5f, 0.5f);
-        rootRect.anchorMax = new Vector2(0.5f, 0.5f);
-        rootRect.anchoredPosition = Vector2.zero;
-        rootRect.sizeDelta = settingPanelSize;
-
-        Font font = settingUIFont != null
-            ? settingUIFont
-            : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        CreateSettingsText(controlsRoot.transform, "Title", "설정", font, 42, new Vector2(0f, 365f), new Vector2(600f, 70f));
-
-        Button mainMenuButton = CreateSettingsButton(
-            controlsRoot.transform, "MainMenuButton", "메인 메뉴로 나가기", font,
-            new Vector2(0f, 255f), new Vector2(580f, 70f));
-        mainMenuButton.onClick.AddListener(LoadMainMenu);
-
-        volumeToggleButton = CreateSettingsButton(
-            controlsRoot.transform, "VolumeToggleButton", "볼륨 조절 열기", font,
-            new Vector2(0f, 145f), new Vector2(580f, 70f));
-        volumeControls = CreateUIObject("VolumeControls", controlsRoot.transform);
-        SetCenteredRect(volumeControls.GetComponent<RectTransform>(), new Vector2(0f, 50f), new Vector2(580f, 90f));
-        volumeValueText = CreateSettingsText(
-            volumeControls.transform, "VolumeValue", "", font, 24,
-            new Vector2(0f, 28f), new Vector2(580f, 36f));
-        volumeSlider = CreateSettingsSlider(
-            volumeControls.transform, "VolumeSlider", new Vector2(0f, -18f), new Vector2(500f, 30f));
-        volumeSlider.minValue = 0f;
-        volumeSlider.maxValue = 1f;
-        volumeSlider.value = PlayerPrefs.GetFloat("VN_MasterVolume", AudioListener.volume);
-        AudioListener.volume = volumeSlider.value;
-        volumeSlider.onValueChanged.AddListener(SetMasterVolume);
-        volumeControls.SetActive(false);
-        volumeToggleButton.onClick.AddListener(ToggleVolumeControls);
-        UpdateVolumeLabel(volumeSlider.value);
-
-        resolutionToggleButton = CreateSettingsButton(
-            controlsRoot.transform, "ResolutionToggleButton", "해상도 조절 열기", font,
-            new Vector2(0f, -80f), new Vector2(580f, 70f));
-        resolutionControls = CreateUIObject("ResolutionControls", controlsRoot.transform);
-        SetCenteredRect(resolutionControls.GetComponent<RectTransform>(), new Vector2(0f, -200f), new Vector2(580f, 190f));
-        resolutionSlider = CreateSettingsSlider(
-            resolutionControls.transform, "ResolutionSlider", new Vector2(0f, 60f), new Vector2(500f, 30f));
-        resolutionValueText = CreateSettingsText(
-            resolutionControls.transform, "ResolutionValue", "", font, 24,
-            new Vector2(0f, 15f), new Vector2(580f, 40f));
-        availableResolutions = GetAvailableResolutions();
-        selectedResolutionIndex = FindCurrentResolutionIndex(availableResolutions);
-        resolutionSlider.minValue = 0f;
-        resolutionSlider.maxValue = Mathf.Max(0, availableResolutions.Length - 1);
-        resolutionSlider.wholeNumbers = true;
-        resolutionSlider.value = selectedResolutionIndex;
-        resolutionSlider.interactable = availableResolutions.Length > 1;
-        resolutionSlider.onValueChanged.AddListener(UpdateResolutionSelection);
-        Button applyResolutionButton = CreateSettingsButton(
-            resolutionControls.transform, "ApplyResolutionButton", "해상도 적용", font,
-            new Vector2(0f, -55f), new Vector2(300f, 55f));
-        applyResolutionButton.interactable = availableResolutions.Length > 1;
-        applyResolutionButton.onClick.AddListener(ApplySelectedResolution);
-        resolutionControls.SetActive(false);
-        resolutionToggleButton.onClick.AddListener(ToggleResolutionControls);
-        UpdateResolutionLabel(selectedResolutionIndex);
-
-        Button closeButton = CreateSettingsButton(
-            controlsRoot.transform, "CloseSettingsButton", "닫기", font,
-            new Vector2(0f, -375f), new Vector2(300f, 60f));
-        closeButton.onClick.AddListener(ToggleSettingPanel);
-    }
-
-    private GameObject CreateUIObject(string objectName, Transform parent)
-    {
-        GameObject uiObject = new GameObject(objectName, typeof(RectTransform));
-        uiObject.transform.SetParent(parent, false);
-        return uiObject;
-    }
-
-    private void SetCenteredRect(RectTransform rect, Vector2 position, Vector2 size)
-    {
-        rect.anchorMin = new Vector2(0.5f, 0.5f);
-        rect.anchorMax = new Vector2(0.5f, 0.5f);
-        rect.anchoredPosition = position;
-        rect.sizeDelta = size;
-    }
-
-    private Text CreateSettingsText(Transform parent, string objectName, string value, Font font, int fontSize, Vector2 position, Vector2 size)
-    {
-        GameObject textObject = new GameObject(objectName, typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
-        textObject.transform.SetParent(parent, false);
-        SetCenteredRect(textObject.GetComponent<RectTransform>(), position, size);
-
-        Text text = textObject.GetComponent<Text>();
-        text.font = font;
-        text.fontSize = fontSize;
-        text.alignment = TextAnchor.MiddleCenter;
-        text.color = Color.white;
-        text.text = value;
-        text.raycastTarget = false;
-        return text;
-    }
-
-    private Button CreateSettingsButton(Transform parent, string objectName, string label, Font font, Vector2 position, Vector2 size)
-    {
-        GameObject buttonObject = new GameObject(objectName, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
-        buttonObject.transform.SetParent(parent, false);
-        SetCenteredRect(buttonObject.GetComponent<RectTransform>(), position, size);
-
-        Image image = buttonObject.GetComponent<Image>();
-        image.color = new Color(0.2f, 0.24f, 0.32f, 1f);
-
-        Button button = buttonObject.GetComponent<Button>();
-        button.targetGraphic = image;
-        CreateSettingsText(buttonObject.transform, "Label", label, font, 26, Vector2.zero, size);
-        return button;
-    }
-
-    private Slider CreateSettingsSlider(Transform parent, string objectName, Vector2 position, Vector2 size)
-    {
-        GameObject sliderObject = new GameObject(objectName, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Slider));
-        sliderObject.transform.SetParent(parent, false);
-        SetCenteredRect(sliderObject.GetComponent<RectTransform>(), position, size);
-        sliderObject.GetComponent<Image>().color = new Color(0.16f, 0.18f, 0.22f, 1f);
-
-        GameObject fillObject = new GameObject("Fill", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-        fillObject.transform.SetParent(sliderObject.transform, false);
-        RectTransform fillRect = fillObject.GetComponent<RectTransform>();
-        fillRect.anchorMin = new Vector2(0f, 0.2f);
-        fillRect.anchorMax = new Vector2(1f, 0.8f);
-        fillRect.offsetMin = new Vector2(8f, 0f);
-        fillRect.offsetMax = new Vector2(-8f, 0f);
-        fillObject.GetComponent<Image>().color = new Color(0.25f, 0.65f, 1f, 1f);
-
-        GameObject handleObject = new GameObject("Handle", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-        handleObject.transform.SetParent(sliderObject.transform, false);
-        RectTransform handleRect = handleObject.GetComponent<RectTransform>();
-        handleRect.anchorMin = new Vector2(0f, 0f);
-        handleRect.anchorMax = new Vector2(0f, 1f);
-        handleRect.sizeDelta = new Vector2(24f, 0f);
-        Image handleImage = handleObject.GetComponent<Image>();
-        handleImage.color = Color.white;
-
-        Slider slider = sliderObject.GetComponent<Slider>();
-        slider.fillRect = fillRect;
-        slider.handleRect = handleRect;
-        slider.targetGraphic = handleImage;
-        slider.direction = Slider.Direction.LeftToRight;
-        return slider;
-    }
-
-    private Resolution[] GetAvailableResolutions()
-    {
-        Resolution[] systemResolutions = Screen.resolutions;
-        List<Resolution> uniqueResolutions = new List<Resolution>();
-
-        for (int i = 0; i < systemResolutions.Length; i++)
-        {
-            bool alreadyAdded = false;
-            for (int j = 0; j < uniqueResolutions.Count; j++)
-            {
-                if (uniqueResolutions[j].width == systemResolutions[i].width &&
-                    uniqueResolutions[j].height == systemResolutions[i].height)
-                {
-                    alreadyAdded = true;
-                    break;
-                }
-            }
-
-            if (!alreadyAdded) uniqueResolutions.Add(systemResolutions[i]);
-        }
-
-        if (uniqueResolutions.Count == 0) uniqueResolutions.Add(Screen.currentResolution);
-        return uniqueResolutions.ToArray();
-    }
-
-    private int FindCurrentResolutionIndex(Resolution[] resolutions)
-    {
-        int closestIndex = 0;
-        int smallestDifference = int.MaxValue;
-
-        for (int i = 0; i < resolutions.Length; i++)
-        {
-            int difference = Mathf.Abs(resolutions[i].width - Screen.width) +
-                             Mathf.Abs(resolutions[i].height - Screen.height);
-            if (difference < smallestDifference)
-            {
-                smallestDifference = difference;
-                closestIndex = i;
-            }
-        }
-
-        return closestIndex;
-    }
-
-    private void SetMasterVolume(float value)
-    {
-        AudioListener.volume = value;
-        PlayerPrefs.SetFloat("VN_MasterVolume", value);
-        UpdateVolumeLabel(value);
-    }
-
-    private void UpdateVolumeLabel(float value)
-    {
-        if (volumeValueText != null)
-        {
-            volumeValueText.text = "볼륨 " + Mathf.RoundToInt(value * 100f) + "%";
-        }
-    }
-
-    private void ToggleVolumeControls()
-    {
-        bool showControls = !volumeControls.activeSelf;
-        volumeControls.SetActive(showControls);
-        volumeToggleButton.GetComponentInChildren<Text>().text = showControls ? "볼륨 조절 닫기" : "볼륨 조절 열기";
-    }
-
-    private void ToggleResolutionControls()
-    {
-        bool showControls = !resolutionControls.activeSelf;
-        resolutionControls.SetActive(showControls);
-        resolutionToggleButton.GetComponentInChildren<Text>().text = showControls ? "해상도 조절 닫기" : "해상도 조절 열기";
-    }
-
-    private void UpdateResolutionSelection(float value)
-    {
-        selectedResolutionIndex = Mathf.Clamp(Mathf.RoundToInt(value), 0, availableResolutions.Length - 1);
-        UpdateResolutionLabel(selectedResolutionIndex);
-    }
-
-    private void UpdateResolutionLabel(int index)
-    {
-        if (resolutionValueText != null && availableResolutions != null && availableResolutions.Length > 0)
-        {
-            Resolution resolution = availableResolutions[index];
-            resolutionValueText.text = resolution.width + " x " + resolution.height;
-        }
-    }
-
-    private void ApplySelectedResolution()
-    {
-        Resolution resolution = availableResolutions[selectedResolutionIndex];
-        Screen.SetResolution(resolution.width, resolution.height, Screen.fullScreenMode);
-    }
-
     private void LoadMainMenu()
     {
         SaveAutosave();
@@ -495,12 +184,7 @@ public class Talk : MonoBehaviour, IPointerDownHandler
 
     public void ToggleSettingPanel()
     {
-        if (settingPanel != null)
-        {
-            bool showPanel = !settingPanel.activeSelf;
-            if (settingBackdrop != null) settingBackdrop.SetActive(showPanel);
-            settingPanel.SetActive(showPanel);
-        }
+        if (settingsPanelUI != null) settingsPanelUI.TogglePanel();
     }
 
     void Update()

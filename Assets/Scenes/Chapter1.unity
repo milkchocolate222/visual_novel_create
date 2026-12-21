@@ -301,6 +301,18 @@ MonoBehaviour:
     expressions:
     - name: normal
       sprite: {fileID: 8061310893827771146, guid: 0f3ede1cb6a52be428733809a4877a2c, type: 3}
+  - speaker: "\uC8FC\uC778\uACF5"
+    root: {fileID: 0}
+    image: {fileID: 0}
+    expressions:
+    - name: 
+      sprite: {fileID: 0}
+  - speaker: "\uB0B4\uB798\uC774\uD130"
+    root: {fileID: 0}
+    image: {fileID: 0}
+    expressions:
+    - name: 
+      sprite: {fileID: 0}
   dialogueBox: {fileID: 1698660605}
   uiMenu: {fileID: 1397888681}
   settingButton: {fileID: 861277344}
@@ -313,12 +325,18 @@ MonoBehaviour:
   settingUIFont: {fileID: 12800000, guid: 6624f78fa7bcb6545a54931bee9a006f, type: 3}
   mainMenuSceneName: MainMenu
   lines:
-  - speaker: "\uD0A4\uB9AC\uC544"
+  - speaker: "\uB0B4\uB798\uC774\uD130"
     expression: normal
     background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
     fadeOut: 0
     fadeIn: 0
-    text: "\uC548\uB155"
+    text: "\u3141\u3134\u3147\u3139"
+  - speaker: 
+    expression: normal
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    text: 
   dialogue_count: 0
   typingSpeed: 0.075
   backgroundFadeDuration: 1.5
@@ -407,7 +425,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 6624f78fa7bcb6545a54931bee9a006f, type: 3}
-    m_FontSize: 80
+    m_FontSize: 55
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 1
@@ -928,7 +946,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 8061310893827771146, guid: 0f3ede1cb6a52be428733809a4877a2c, type: 3}
+  m_Sprite: {fileID: -8196511436251796956, guid: 43a4d5b099e67d048bd6e23735e77a22, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
