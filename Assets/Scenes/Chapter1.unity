@@ -305,6 +305,13 @@ MonoBehaviour:
   uiMenu: {fileID: 1397888681}
   settingButton: {fileID: 861277344}
   boxOnOffButton: {fileID: 1704283544}
+  settingPanel: {fileID: 0}
+  settingMenuButton: {fileID: 0}
+  settingPanelSize: {x: 1000, y: 900}
+  settingPanelSprite: {fileID: 0}
+  settingPanelImage: {fileID: 0}
+  settingUIFont: {fileID: 12800000, guid: 6624f78fa7bcb6545a54931bee9a006f, type: 3}
+  mainMenuSceneName: MainMenu
   lines:
   - speaker: "\uD0A4\uB9AC\uC544"
     expression: normal
@@ -509,7 +516,7 @@ GameObject:
   - component: {fileID: 861277347}
   - component: {fileID: 861277346}
   m_Layer: 5
-  m_Name: Setting
+  m_Name: Setting_Btn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -532,7 +539,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 920.3, y: 479.49}
-  m_SizeDelta: {x: 35, y: 20}
+  m_SizeDelta: {x: 35, y: 24.694}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &861277346
 MonoBehaviour:
@@ -756,8 +763,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 870.4, y: 479.49}
-  m_SizeDelta: {x: 179.1907, y: 37.531}
+  m_AnchoredPosition: {x: 883.01514, y: 479.49}
+  m_SizeDelta: {x: 153.9604, y: 37.531}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1397888683
 MonoBehaviour:
@@ -876,7 +883,7 @@ GameObject:
   - component: {fileID: 1429417594}
   - component: {fileID: 1429417593}
   m_Layer: 0
-  m_Name: character_1
+  m_Name: character_Kiria
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1189,7 +1196,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 842.5, y: 479.49}
+  m_AnchoredPosition: {x: 848.3, y: 479.49}
   m_SizeDelta: {x: 35, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1704283544
