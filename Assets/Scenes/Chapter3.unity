@@ -294,25 +294,8 @@ MonoBehaviour:
   backgroundImage: {fileID: 0}
   backgroundSpriteRenderer: {fileID: 2061453385}
   backgroundFadePanel: {fileID: 343077769}
-  characters:
-  - speaker: "\uD0A4\uB9AC\uC544"
-    root: {fileID: 1429417591}
-    image: {fileID: 1429417593}
-    expressions:
-    - name: normal
-      sprite: {fileID: 8061310893827771146, guid: 0f3ede1cb6a52be428733809a4877a2c, type: 3}
-  - speaker: "\uC8FC\uC778\uACF5"
-    root: {fileID: 0}
-    image: {fileID: 0}
-    expressions:
-    - name: 
-      sprite: {fileID: 0}
-  - speaker: "\uB0B4\uB798\uC774\uD130"
-    root: {fileID: 0}
-    image: {fileID: 0}
-    expressions:
-    - name: 
-      sprite: {fileID: 0}
+  backgroundWorldSize: {x: 20, y: 12}
+  characters: []
   dialogueBox: {fileID: 1698660605}
   uiMenu: {fileID: 1397888681}
   settingButton: {fileID: 861277344}
@@ -324,22 +307,11 @@ MonoBehaviour:
   settingPanelImage: {fileID: 0}
   settingUIFont: {fileID: 12800000, guid: 6624f78fa7bcb6545a54931bee9a006f, type: 3}
   mainMenuSceneName: MainMenu
-  lines:
-  - speaker: "\uB0B4\uB798\uC774\uD130"
-    expression: normal
-    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
-    fadeOut: 0
-    fadeIn: 0
-    text: "\u3141\u3134\u3147\u3139"
-  - speaker: 
-    expression: normal
-    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
-    fadeOut: 0
-    fadeIn: 0
-    text: 
+  lines: []
   dialogue_count: 0
-  typingSpeed: 0.075
+  typingSpeed: 0.025
   backgroundFadeDuration: 1.5
+  backgroundFadeHoldDuration: 0.2
   backgroundFadeCurve:
     serializedVersion: 2
     m_Curve:
@@ -653,7 +625,7 @@ GameObject:
   - component: {fileID: 1042446331}
   - component: {fileID: 1042446330}
   m_Layer: 0
-  m_Name: character_2
+  m_Name: character_extra
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -906,7 +878,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1429417592
 RectTransform:
   m_ObjectHideFlags: 0

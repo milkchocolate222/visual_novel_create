@@ -110,6 +110,11 @@ public class Talk : MonoBehaviour, IPointerDownHandler
     IEnumerator Start()
     {
         BindDialogueUIToggle();
+        if (backgroundSpriteRenderer != null && backgroundSpriteRenderer.sprite != null)
+        {
+            ApplyBackgroundWorldSize(backgroundSpriteRenderer.sprite);
+        }
+
         bool loadedAutosave = TryLoadFromSlot(SaveManager.AutoSaveSlot, false);
         yield return new WaitForSeconds(1.5f);
 
@@ -470,19 +475,21 @@ public class Talk : MonoBehaviour, IPointerDownHandler
         if (backgroundSpriteRenderer != null)
         {
             backgroundSpriteRenderer.sprite = background;
-
-            if (background != null)
-            {
-                Vector2 spriteSize = background.bounds.size;
-                if (spriteSize.x > 0f && spriteSize.y > 0f)
-                {
-                    backgroundSpriteRenderer.transform.localScale = new Vector3(
-                        backgroundWorldSize.x / spriteSize.x,
-                        backgroundWorldSize.y / spriteSize.y,
-                        1f);
-                }
-            }
+            ApplyBackgroundWorldSize(background);
         }
+    }
+
+    private void ApplyBackgroundWorldSize(Sprite background)
+    {
+        if (backgroundSpriteRenderer == null || background == null) return;
+
+        Vector2 spriteSize = background.bounds.size;
+        if (spriteSize.x <= 0f || spriteSize.y <= 0f) return;
+
+        backgroundSpriteRenderer.transform.localScale = new Vector3(
+            backgroundWorldSize.x / spriteSize.x,
+            backgroundWorldSize.y / spriteSize.y,
+            1f);
     }
 
     private void SetBackgroundAlpha(float alpha)
