@@ -51,6 +51,8 @@ public class Talk : MonoBehaviour, IPointerDownHandler
     public Image backgroundImage;
     public SpriteRenderer backgroundSpriteRenderer;
     public Image backgroundFadePanel;
+    [Tooltip("배경 SpriteRenderer의 고정 가로/세로 크기입니다.")]
+    public Vector2 backgroundWorldSize = new Vector2(16f, 9f);
 
     [Header("캐릭터 목록 (말하는 사람 이름 → 오브젝트 연결)")]
     public CharacterEntry[] characters;
@@ -92,6 +94,9 @@ public class Talk : MonoBehaviour, IPointerDownHandler
     [Header("배경 페이드 설정")]
     [Min(0f)]
     public float backgroundFadeDuration = 2f;
+    [Min(0f)]
+    [Tooltip("페이드아웃이 끝난 뒤 새 배경 페이드인까지 기다릴 시간(초)입니다.")]
+    public float backgroundFadeHoldDuration = 0.4f;
     public AnimationCurve backgroundFadeCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
     private Coroutine backgroundFadeCoroutine;
 
@@ -285,6 +290,11 @@ public class Talk : MonoBehaviour, IPointerDownHandler
             if (fadeOut)
             {
                 yield return FadeBackgroundPanel(0f, 1f);
+
+                if (backgroundFadeHoldDuration > 0f)
+                {
+                    yield return new WaitForSecondsRealtime(backgroundFadeHoldDuration);
+                }
             }
             else
             {
@@ -444,8 +454,35 @@ public class Talk : MonoBehaviour, IPointerDownHandler
 
     private void SetBackgroundSprite(Sprite background)
     {
-        if (backgroundImage != null) backgroundImage.sprite = background;
-        if (backgroundSpriteRenderer != null) backgroundSpriteRenderer.sprite = background;
+        if (backgroundImage != null)
+        {
+            backgroundImage.sprite = background;
+            backgroundImage.preserveAspect = false;
+
+            RectTransform rect = backgroundImage.rectTransform;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+            rect.localScale = Vector3.one;
+        }
+
+        if (backgroundSpriteRenderer != null)
+        {
+            backgroundSpriteRenderer.sprite = background;
+
+            if (background != null)
+            {
+                Vector2 spriteSize = background.bounds.size;
+                if (spriteSize.x > 0f && spriteSize.y > 0f)
+                {
+                    backgroundSpriteRenderer.transform.localScale = new Vector3(
+                        backgroundWorldSize.x / spriteSize.x,
+                        backgroundWorldSize.y / spriteSize.y,
+                        1f);
+                }
+            }
+        }
     }
 
     private void SetBackgroundAlpha(float alpha)

@@ -294,13 +294,30 @@ MonoBehaviour:
   backgroundImage: {fileID: 0}
   backgroundSpriteRenderer: {fileID: 2061453385}
   backgroundFadePanel: {fileID: 343077769}
+  backgroundWorldSize: {x: 20, y: 12}
   characters:
   - speaker: "\uD0A4\uB9AC\uC544"
     root: {fileID: 1429417591}
     image: {fileID: 1429417593}
     expressions:
-    - name: normal
-      sprite: {fileID: 8061310893827771146, guid: 0f3ede1cb6a52be428733809a4877a2c, type: 3}
+    - name: "\uAE30\uBCF8\uBBF8\uC18C"
+      sprite: {fileID: -4736972941953516668, guid: 25a115804a4023848a12516cb9c2f83b, type: 3}
+    - name: "\uACBD\uBA78"
+      sprite: {fileID: -5448360059451062467, guid: df6a81a858a98064ea7763be38ee4e79, type: 3}
+    - name: "\uB180\uB78C"
+      sprite: {fileID: 6367490374681588010, guid: b82e7adfca50ca948ab2b7c435d77897, type: 3}
+    - name: "\uB450\uADFC"
+      sprite: {fileID: -8740259047759449071, guid: f6cd0394962bd2f4b9ed0d54f3045f1b, type: 3}
+    - name: "\uC090\uC9D0"
+      sprite: {fileID: -8196511436251796956, guid: 43a4d5b099e67d048bd6e23735e77a22, type: 3}
+    - name: "\uC9DC\uC99D"
+      sprite: {fileID: -793456546844881056, guid: 256f1ad1424687243985f44c0d45f14e, type: 3}
+    - name: "\uCE24\uCE24"
+      sprite: {fileID: -4783887865574177606, guid: d5d290da7886fdf4e92cfaddfeb04045, type: 3}
+    - name: "\uD45C\uB3C5"
+      sprite: {fileID: -2380077249983221691, guid: 6e4e02c023f664f428a74a5ff610ac68, type: 3}
+    - name: "\uD558\uD2B8\uC6C3\uC74C"
+      sprite: {fileID: 8817452541545930339, guid: 19d38d0ac68bb024bb153d7d7a506a08, type: 3}
   - speaker: "\uC8FC\uC778\uACF5"
     root: {fileID: 0}
     image: {fileID: 0}
@@ -330,16 +347,95 @@ MonoBehaviour:
     background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
     fadeOut: 0
     fadeIn: 0
-    text: "\u3141\u3134\u3147\u3139"
-  - speaker: 
+    text: "\uC790\uB9AC\uC5D0 \uC549\uACE0, \uC885\uC774 \uCE58\uAE30\uB9CC\uC744
+      \uAE30\uB2E4\uB9AC\uB358 \uC21C\uAC04\uC774\uC5C8\uB2E4"
+  - speaker: "\uB0B4\uB798\uC774\uD130"
     expression: normal
     background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
     fadeOut: 0
     fadeIn: 0
-    text: 
+    text: "\uB4B7\uBB38\uC5D0\uC11C \uBB34\uC5B8\uAC00 \uBC15\uC0B4\uB098\uB294 \uC18C\uB9AC\uAC00
+      \uB098\uB354\uB2C8, \uC774\uC73D\uACE0 \uB204\uAD70\uAC00\uAC00 \uBE60\uB974\uAC8C
+      \uB098\uC5D0\uAC8C \uB2EC\uB824\uC624\uAE30 \uC2DC\uC791\uD55C\uB2E4!!"
+  - speaker: "\uD0A4\uB9AC\uC544"
+    expression: "\uB180\uB78C"
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    text: "\uC800\uAE30, \uC9DD\uAFCD? \uC9DD\uAFCD \uB9DE\uC9C0?!"
+  - speaker: "\uB0B4\uB798\uC774\uD130"
+    expression: 
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    text: "\uC801\uAC08\uC0C9 \uBA38\uB9AC\uC758 \uC18C\uB140\uB294, \uAC11\uC790\uAE30
+      \uB0B4 \uC5BC\uAD74 \uBC14\uB85C \uC55E\uAE4C\uC9C0 \uB2E4\uAC00\uC654\uB2E4."
+  - speaker: "\uD0A4\uB9AC\uC544"
+    expression: "\uB180\uB78C"
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    text: "\uADF8, \uD639\uC2DC \uCCB4\uC721\uBCF5 \uBE4C\uB824\uC904 \uC218 \uC788\uC5B4?!?
+      \uC9C4\uC9DC \uAE09\uD574\uC11C \uADF8\uB7F0\uB370 \uD55C\uBC88\uB9CC \uBE4C\uB824\uC918!!"
+  - speaker: "\uC8FC\uC778\uACF5"
+    expression: 
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    text: "\uC544\uB2C8... \uBB50 \uC548 \uB420\uAC74 \uC5C6\uC73C\uB2C8\uAE4C...
+      \uAC00\uC838\uAC00."
+  - speaker: '   '
+    expression: 
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    text: "(\uADF8\uB140\uC5D0\uAC8C \uCCB4\uC721\uBCF5\uC744 \uAC74\uB124\uC900\uB2E4.)"
+  - speaker: "\uD0A4\uB9AC\uC544"
+    expression: "\uAE30\uBCF8\uBBF8\uC18C"
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    text: "\uACE0\uB9C8\uC6CC!! \uC9C4\uC9DC \uACE0\uB9C8\uC6CC!!"
+  - speaker: '   '
+    expression: 
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    text: "(\uADF8\uB140\uB294 \uAC70\uB4ED \uC778\uC0AC\uD558\uB354\uB2C8, \uC3DC\uC0B4\uAC19\uC774
+      \uCCB4\uC721\uBCF5\uC744 \uAC00\uC9C0\uACE0 \uC0AC\uB77C\uC84C\uB2E4.)"
+  - speaker: "\uB0B4\uB798\uC774\uD130"
+    expression: 
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 1
+    fadeIn: 1
+    text: "\uC5BC\uB9C8 \uB4A4."
+  - speaker: "\uB0B4\uB798\uC774\uD130"
+    expression: "\uAE30\uBCF8\uBBF8\uC18C"
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    text: "\uD0A4\uB9AC\uC544\uB294 \uB0B4 \uC606\uC790\uB9AC\uC5D0 \uCCB4\uC721\uBCF5\uC744
+      \uBAA9\uB05D\uAE4C\uC9C0 \uB04C\uC5B4\uC62C\uB9B0 \uC0C1\uD0DC\uB85C, \uC606\uC5D0\uC11C
+      \uBBF8\uC18C\uC9C0\uC5C8\uB2E4."
+  - speaker: "\uD0A4\uB9AC\uC544"
+    expression: "\uD558\uD2B8\uC6C3\uC74C"
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    text: "\uD750\uD765. \uC798 \uBD80\uD0C1\uD574? \uC9DD\uAD81?"
+  - speaker: "\uB0B4\uB798\uC774\uD130"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 1
+    fadeIn: 1
+    text: "\uB2A6\uC9C0\uB3C4, \uC774\uB974\uC9C0\uB3C4 \uC54A\uC740 \uC2DC\uAC04.
+      \uC5B4\uC81C\uC758 \uCCB4\uC721\uBCF5\uC744 \uB3CC\uBC1B\uAE30 \uC704\uD574
+      \uAC00\uBC29\uC5D0 \uC885\uC774\uBC31 \uD558\uB098\uB97C \uCC59\uAE34 \uCC44,
+      \uBC18 \uC548\uC5D0 \uB4E4\uC5B4\uC130\uB2E4."
   dialogue_count: 0
-  typingSpeed: 0.075
+  typingSpeed: 0.025
   backgroundFadeDuration: 1.5
+  backgroundFadeHoldDuration: 0.2
   backgroundFadeCurve:
     serializedVersion: 2
     m_Curve:
@@ -906,7 +1002,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1429417592
 RectTransform:
   m_ObjectHideFlags: 0

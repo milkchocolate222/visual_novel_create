@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 43a4d5b099e67d048bd6e23735e77a22
+guid: d5d290da7886fdf4e92cfaddfeb04045
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8196511436251796956
-    second: "\uBB34\uD45C\uC815-Photoroom_0"
+      213: -4783887865574177606
+    second: "\uB2F9\uD6692-Photoroom_0"
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,11 +96,37 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "\uBB34\uD45C\uC815-Photoroom_0"
+      name: "\uB2F9\uD6692-Photoroom_0"
       rect:
         serializedVersion: 2
         x: 42
@@ -115,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 42ae8c49644204e80800000000000000
-      internalID: -8196511436251796956
+      spriteID: ab4462715573c9db0800000000000000
+      internalID: -4783887865574177606
       vertices: []
       indices: 
       edges: []
@@ -135,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      "\uBB34\uD45C\uC815-Photoroom_0": -8196511436251796956
+      "\uB2F9\uD6692-Photoroom_0": -4783887865574177606
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

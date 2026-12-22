@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: d5d290da7886fdf4e92cfaddfeb04045
+guid: 834d837d661b6334093f9f63f1d7e38e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4783887865574177606
-    second: "\uB2F9\uD6692-Photoroom_0"
+      213: -463402204486640369
+    second: "\uC218\uC601\uC7A5\uBC16_0"
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -72,7 +72,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 1024
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -96,17 +96,43 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "\uB2F9\uD6692-Photoroom_0"
+      name: "\uC218\uC601\uC7A5\uBC16_0"
       rect:
         serializedVersion: 2
-        x: 42
+        x: 0
         y: 0
-        width: 1136
-        height: 2400
+        width: 4164
+        height: 3231
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ab4462715573c9db0800000000000000
-      internalID: -4783887865574177606
+      spriteID: f0dd075762aa199f0800000000000000
+      internalID: -463402204486640369
       vertices: []
       indices: 
       edges: []
@@ -135,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      "\uB2F9\uD6692-Photoroom_0": -4783887865574177606
+      "\uC218\uC601\uC7A5\uBC16_0": -463402204486640369
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
