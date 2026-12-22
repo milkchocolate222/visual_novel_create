@@ -318,32 +318,38 @@ MonoBehaviour:
       sprite: {fileID: -2380077249983221691, guid: 6e4e02c023f664f428a74a5ff610ac68, type: 3}
     - name: "\uD558\uD2B8\uC6C3\uC74C"
       sprite: {fileID: 8817452541545930339, guid: 19d38d0ac68bb024bb153d7d7a506a08, type: 3}
+    - name: "\uB2F9\uD639"
+      sprite: {fileID: -7130979989804971348, guid: cefa97ad44e55bf40a16e0803b2bfd71, type: 3}
   - speaker: "\uC8FC\uC778\uACF5"
     root: {fileID: 0}
     image: {fileID: 0}
-    expressions:
-    - name: 
-      sprite: {fileID: 0}
+    expressions: []
   - speaker: "\uB0B4\uB798\uC774\uD130"
     root: {fileID: 0}
     image: {fileID: 0}
     expressions:
     - name: 
       sprite: {fileID: 0}
-  - speaker: "\uC5D1\uC2A4\uD2B8\uB77C"
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CA"
     root: {fileID: 1042446328}
     image: {fileID: 1042446330}
-    expressions:
-    - name: "\uC5D1\uC2A4\uD2B8\uB77C1"
-      sprite: {fileID: -5819287827465550614, guid: b8c49d9147cb70d42af56f6cb21d0fdb, type: 3}
-    - name: "\uC5D1\uC2A4\uD2B8\uB77C2"
-      sprite: {fileID: -1844997993871235685, guid: 7ac515f9c8f94f24092850ac7fa252fd, type: 3}
-    - name: "\uC5D1\uC2A4\uD2B8\uB77C3"
-      sprite: {fileID: -2441185079740398901, guid: 30eaa3fb340c738419a37eb55147a313, type: 3}
-    - name: "\uC5D1\uC2A4\uD2B8\uB77C4"
-      sprite: {fileID: 6512683023237413404, guid: 33d31b4a02d5b6047bbb48080877a90c, type: 3}
-    - name: "\uC5D1\uC2A4\uD2B8\uB77C5"
-      sprite: {fileID: 5834625334025167073, guid: 315d0592758a13e4ca4537d7c7ccb8fc, type: 3}
+    expressions: []
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CB"
+    root: {fileID: 1977642258}
+    image: {fileID: 1977642260}
+    expressions: []
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CC"
+    root: {fileID: 1558670672}
+    image: {fileID: 1558670674}
+    expressions: []
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CD"
+    root: {fileID: 1614933372}
+    image: {fileID: 1614933374}
+    expressions: []
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CE"
+    root: {fileID: 970505934}
+    image: {fileID: 970505936}
+    expressions: []
   dialogueBox: {fileID: 1698660605}
   uiMenu: {fileID: 1397888681}
   settingButton: {fileID: 861277344}
@@ -361,6 +367,9 @@ MonoBehaviour:
     background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
     fadeOut: 0
     fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
     text: "\uC790\uB9AC\uC5D0 \uC549\uACE0, \uC885\uC774 \uCE58\uAE30\uB9CC\uC744
       \uAE30\uB2E4\uB9AC\uB358 \uC21C\uAC04\uC774\uC5C8\uB2E4"
   - speaker: "\uB0B4\uB798\uC774\uD130"
@@ -368,6 +377,9 @@ MonoBehaviour:
     background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
     fadeOut: 0
     fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
     text: "\uB4B7\uBB38\uC5D0\uC11C \uBB34\uC5B8\uAC00 \uBC15\uC0B4\uB098\uB294 \uC18C\uB9AC\uAC00
       \uB098\uB354\uB2C8, \uC774\uC73D\uACE0 \uB204\uAD70\uAC00\uAC00 \uBE60\uB974\uAC8C
       \uB098\uC5D0\uAC8C \uB2EC\uB824\uC624\uAE30 \uC2DC\uC791\uD55C\uB2E4!!"
@@ -376,12 +388,18 @@ MonoBehaviour:
     background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
     fadeOut: 0
     fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
     text: "\uC800\uAE30, \uC9DD\uAFCD? \uC9DD\uAFCD \uB9DE\uC9C0?!"
   - speaker: "\uB0B4\uB798\uC774\uD130"
     expression: 
     background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
     fadeOut: 0
     fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
     text: "\uC801\uAC08\uC0C9 \uBA38\uB9AC\uC758 \uC18C\uB140\uB294, \uAC11\uC790\uAE30
       \uB0B4 \uC5BC\uAD74 \uBC14\uB85C \uC55E\uAE4C\uC9C0 \uB2E4\uAC00\uC654\uB2E4."
   - speaker: "\uD0A4\uB9AC\uC544"
@@ -389,13 +407,19 @@ MonoBehaviour:
     background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
     fadeOut: 0
     fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
     text: "\uADF8, \uD639\uC2DC \uCCB4\uC721\uBCF5 \uBE4C\uB824\uC904 \uC218 \uC788\uC5B4?!?
       \uC9C4\uC9DC \uAE09\uD574\uC11C \uADF8\uB7F0\uB370 \uD55C\uBC88\uB9CC \uBE4C\uB824\uC918!!"
   - speaker: "\uC8FC\uC778\uACF5"
-    expression: 
+    expression: "\uB180\uB78C"
     background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
     fadeOut: 0
     fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
     text: "\uC544\uB2C8... \uBB50 \uC548 \uB420\uAC74 \uC5C6\uC73C\uB2C8\uAE4C...
       \uAC00\uC838\uAC00."
   - speaker: '   '
@@ -403,18 +427,27 @@ MonoBehaviour:
     background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
     fadeOut: 0
     fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
     text: "(\uADF8\uB140\uC5D0\uAC8C \uCCB4\uC721\uBCF5\uC744 \uAC74\uB124\uC900\uB2E4.)"
   - speaker: "\uD0A4\uB9AC\uC544"
     expression: "\uAE30\uBCF8\uBBF8\uC18C"
     background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
     fadeOut: 0
     fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
     text: "\uACE0\uB9C8\uC6CC!! \uC9C4\uC9DC \uACE0\uB9C8\uC6CC!!"
   - speaker: '   '
     expression: 
     background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
     fadeOut: 0
     fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
     text: "(\uADF8\uB140\uB294 \uAC70\uB4ED \uC778\uC0AC\uD558\uB354\uB2C8, \uC3DC\uC0B4\uAC19\uC774
       \uCCB4\uC721\uBCF5\uC744 \uAC00\uC9C0\uACE0 \uC0AC\uB77C\uC84C\uB2E4.)"
   - speaker: "\uB0B4\uB798\uC774\uD130"
@@ -422,12 +455,18 @@ MonoBehaviour:
     background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
     fadeOut: 1
     fadeIn: 1
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
     text: "\uC5BC\uB9C8 \uB4A4."
   - speaker: "\uB0B4\uB798\uC774\uD130"
     expression: "\uAE30\uBCF8\uBBF8\uC18C"
     background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
     fadeOut: 0
     fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
     text: "\uD0A4\uB9AC\uC544\uB294 \uB0B4 \uC606\uC790\uB9AC\uC5D0 \uCCB4\uC721\uBCF5\uC744
       \uBAA9\uB05D\uAE4C\uC9C0 \uB04C\uC5B4\uC62C\uB9B0 \uC0C1\uD0DC\uB85C, \uC606\uC5D0\uC11C
       \uBBF8\uC18C\uC9C0\uC5C8\uB2E4."
@@ -436,14 +475,20 @@ MonoBehaviour:
     background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
     fadeOut: 0
     fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
     text: "\uD750\uD765. \uC798 \uBD80\uD0C1\uD574? \uC9DD\uAD81?"
   - speaker: "\uB0B4\uB798\uC774\uD130"
     expression: 
     background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
     fadeOut: 1
     fadeIn: 1
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
     text: "\uB2A6\uC9C0\uB3C4, \uC774\uB974\uC9C0\uB3C4 \uC54A\uC740 \uC2DC\uAC04.
-      \uC5B4\uC81C\uC758 \uCCB4\uC721\uBCF5\uC744 \uB3CC\uBC1B\uAE30 \uC704\uD574
+      \uC5B4\uC81C\uC758 \uCCB4\uC721\uBCF5\uC744 \uB3CC\uB824\uBC1B\uAE30 \uC704\uD574
       \uAC00\uBC29\uC5D0 \uC885\uC774\uBC31 \uD558\uB098\uB97C \uCC59\uAE34 \uCC44,
       \uBC18 \uC548\uC5D0 \uB4E4\uC5B4\uC130\uB2E4."
   - speaker: "\uC5D1\uC2A4\uD2B8\uB77CA"
@@ -451,6 +496,9 @@ MonoBehaviour:
     background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
     fadeOut: 0
     fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
     text: "\uC544\uB2C8, \uADF8\uB7EC\uB2C8\uAE4C \uB9D0\uC57C, \uC5B4\uC81C \uAC54\uAC00
       \uBB50\uB7AC\uB0D0\uBA74~\u2019\uC6B0\uB9AC \uBC18 \uB0A8\uC790\uC560\uB4E4,
       \uBCC4\uB85C \uB9C8\uC74C \uAC00\uB294 \uC560\uB4E4\uC740 \uC5C6\uC9C0 \uC54A\uC544?\u2019"
@@ -459,8 +507,657 @@ MonoBehaviour:
     background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
     fadeOut: 0
     fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
     text: "\uADF8\uB2C8\uAE4C. \uC5F0\uC560\uD558\uACE0 \uC2F6\uC5C8\uB294\uB370
       \uB0B4 \uCDE8\uD5A5\uC774 \uC5C6\uC5B4."
+  - speaker: "\uC8FC\uC778\uACF5"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "... \uBB50\uC9C0?"
+  - speaker: "\uC8FC\uC778\uACF5"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "(\uB0B4 \uCC45\uC0C1 \uC55E\uC5D0 \uC0AC\uB78C\uC774 \uB9CE\uB2E4. \uC544\uB2C8,
+      \uC815\uD655\uD788\uB294 \uB0B4 \uC606\uC790\uB9AC\uC778 \uD0A4\uB9AC\uC544
+      \uC606\uC5D0, 8\uBA85\uC774 \uBAB0\uB9B0 \uCC44 \uC6C3\uC73C\uBA70 \uC218\uB2E4\uB97C
+      \uB5A8\uACE0 \uC788\uC5C8\uB2E4.)"
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CC"
+    expression: extra2
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uB09C \uACF5\uC8FC\uB2D8 \uC548\uAE30 \uBC1B\uACE0 \uC2F6\uC5B4~"
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CA"
+    expression: extra2
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uB09C \uB0A8\uCE5C\uD55C\uD14C \uADC0\uCCAD\uC18C \uD574\uC904\uB798.
+      \uB85C\uB9DD\uC774\uC57C!"
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CE"
+    expression: extra2
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "... \uB098\uB3C4."
+  - speaker: "\uC8FC\uC778\uACF5"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC800\uAE30, \uC7A0\uAE50 \uC9C0\uB098\uAC08\uAC8C."
+  - speaker: '   '
+    expression: extra2
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "(\uC778\uD30C\uB97C \uC7A0\uC2DC \uD5E4\uCE58\uACE0 \uC9C0\uB098\uAC00,
+      \uC790\uB9AC\uC5D0 \uC549\uC544 \uAC00\uBC29\uC744 \uCC45\uC0C1\uC5D0 \uB0B4\uB824\uB193\uB294\uB2E4.)"
+  - speaker: "\uD0A4\uB9AC\uC544"
+    expression: "\uB180\uB78C"
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: ??
+  - speaker: "\uC8FC\uC778\uACF5"
+    expression: "\uB180\uB78C"
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "(\uD0A4\uB9AC\uC544\uAC00 \uB098\uB97C \uBC14\uB77C\uBCF8\uB2E4.)"
+  - speaker: "\uD0A4\uB9AC\uC544"
+    expression: "\uB2F9\uD639"
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC5B4..? \uC5B4??"
+  - speaker: "\uC8FC\uC778\uACF5"
+    expression: "\uB2F9\uD639"
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC800\uAE30, \uC5B4\uC81C \uB0B4 \uCCB4.."
+  - speaker: "\uC8FC\uC778\uACF5"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "(\uD0A4\uB9AC\uC544\uB294 \uB0B4 \uD314\uC744 \uB09A\uC544\uCC44\uB354\uB2C8,
+      \uB098\uB97C \uB04C\uACE0 \uB2EC\uB9AC\uAE30 \uC2DC\uC791\uD588\uB2E4!)"
+  - speaker: "\uC8FC\uC778\uACF5"
+    expression: 
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 1
+    fadeIn: 1
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC5B4, \uC5B4\uC5B4?!"
+  - speaker: "\uD0A4\uB9AC\uC544"
+    expression: "\uB180\uB78C"
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uADF8\u2026 \uC9DD\uAD81..! \uBBF8, \uBBF8\uC548\uD574! \uAE4C\uBA39\uC5C8\uC5B4\u2026"
+  - speaker: "\uD0A4\uB9AC\uC544"
+    expression: "\uB180\uB78C"
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 5989103338287654114, guid: 6eddecd24a7fd5a478b2b68ffd4b10ca, type: 3}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uADF8\u2026 \uC9C4\uC9DC \uBBF8\uC548. \uC798\uBABB\uD588\uC5B4. \uC774\uAC70\uB77C\uB3C4
+      \uBC1B\uC544 \uC904\uB798..?"
+  - speaker: "\uC8FC\uC778\uACF5"
+    expression: "\uAE30\uBCF8\uBBF8\uC18C"
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "(\uC77C\uB2E8 \uBC1B\uC544\uB450\uC790)"
+  - speaker: "\uD0A4\uB9AC\uC544"
+    expression: "\uAE30\uBCF8\uBBF8\uC18C"
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uACE0\uB9C8\uC6CC..! \uB0B4\uC77C \uAF2D \uB3CC\uB824\uC904\uAC8C!"
+  - speaker: "\uD0A4\uB9AC\uC544"
+    expression: "\uAE30\uBCF8\uBBF8\uC18C"
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 1
+    animateKiriaAcrossAndHide: 0
+    text: "\uADF8\uB098\uC800\uB098, \uC774\uB984\uC774 \uBB50\uC57C? \uC9DD\uAD81?
+      \uC774\uAC83\uB3C4 \uC778\uC5F0\uC778 \uAC70 \uAC19\uC740\uB370!"
+  - speaker: "\uD0A4\uB9AC\uC544"
+    expression: "\uAE30\uBCF8\uBBF8\uC18C"
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "[name]... \uC751. \uC774\uD574\uD574\uC918\uC11C \uACE0\uB9C8\uC6CC. \uAE30\uC5B5\uD560\uAC8C,
+      \uC774\uB984."
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CC"
+    expression: 
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uBB50\uD574, \uD0A4\uB9AC\uC544~? \uBE68\uB9AC \uC640!"
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CC"
+    expression: 
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uBC8C\uC368 \uB0A8\uC790\uC560 \uD558\uB098 \uD640\uB791 \uB118\uC5B4\uAC14\uB124.
+      \uBD80\uB7FD\uB2E4, \uBD80\uB7EC\uC6CC."
+  - speaker: "\uD0A4\uB9AC\uC544"
+    expression: "\uCE24\uCE24"
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC57C, \uC57C! \uBB50\uB77C\uB294\uAC70\uC57C!\u201D \u201C[name]! \uC885
+      \uCE58\uACA0\uB2E4, \uBE68\uB9AC \uB4E4\uC5B4\uAC00\uC790!"
+  - speaker: "\uD0A4\uB9AC\uC544"
+    expression: "\uCE24\uCE24"
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC798 \uBD80\uD0C1\uD574, [name]"
+  - speaker: '[name]'
+    expression: 
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "(.. \uD655\uC2E4\uD788 \uADC0\uC5EC\uC6B4 \uC544\uC774\uC600\uB2E4, \uCCAB\uC778\uC0C1\uC740.
+      \uBB38\uC81C\uB294, \uB2E4\uC74C \uB0A0\uB3C4, \uADF8\uB2E4\uC74C \uB0A0\uB3C4
+      \uADF8\uB140\uB294 \uB0B4 \uCCB4\uC721\uBCF5\uC744 \uAC00\uC9C0\uACE0 \uC624\uC9C0
+      \uC54A\uC558\uB2E4.)"
+  - speaker: "\uD0A4\uB9AC\uC544"
+    expression: "\uB2F9\uD639"
+    background: {fileID: 1953720465767828843, guid: 66555904be2cb054d8bc00b2a37b27d1, type: 3}
+    fadeOut: 1
+    fadeIn: 1
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uBBF8\uC548\uD574\u2026 \uB124 \uCCB4\uC721\uBCF5, \uC5C4\uB9C8\uAC00
+      \uAC19\uC774 \uBE68\uC558\uB300.."
+  - speaker: "\uD0A4\uB9AC\uC544"
+    expression: "\uCE24\uCE24"
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 1
+    fadeIn: 1
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "... \uB124 \uCCB4\uC721\uBCF5\uC778\uC9C0 \uC54C\uACE0 \uB0B4 \uAC78 \uAC00\uC838\uC640\uBC84\uB838\uC9C0
+      \uBB50\uC57C\u2026 \uBBF8\uC548\uD574.."
+  - speaker: '[name]'
+    expression: "\uCE24\uCE24"
+    background: {fileID: 3984330771954307929, guid: 9089fa14bcce8154a9476457018c8cce, type: 3}
+    fadeOut: 1
+    fadeIn: 1
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "(\uADF8 \uB2E4\uC74C \uB0A0\uB3C4.)"
+  - speaker: "\uD0A4\uB9AC\uC544"
+    expression: "\uCE24\uCE24"
+    background: {fileID: 3984330771954307929, guid: 9089fa14bcce8154a9476457018c8cce, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "... \uACE0\uC591\uC774\uAC00, \uCCB4\uC721\uBCF5 \uC704\uC5D0 \uB625 \uC30C\uC5B4."
+  - speaker: '[name]'
+    expression: "\uCE24\uCE24"
+    background: {fileID: 3984330771954307929, guid: 9089fa14bcce8154a9476457018c8cce, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: .....
+  - speaker: "\uD0A4\uB9AC\uC544"
+    expression: "\uCE24\uCE24"
+    background: {fileID: 3984330771954307929, guid: 9089fa14bcce8154a9476457018c8cce, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: ......
+  - speaker: '[name]'
+    expression: "\uCE24\uCE24"
+    background: {fileID: 3984330771954307929, guid: 9089fa14bcce8154a9476457018c8cce, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "..... \uC5B4\uCA54 \uC218 \uC5C6\uAE34 \uD558\uB124\u2026"
+  - speaker: "\uD0A4\uB9AC\uC544"
+    expression: "\uB2F9\uD639"
+    background: {fileID: 3984330771954307929, guid: 9089fa14bcce8154a9476457018c8cce, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC751\u2026"
+  - speaker: '[name]'
+    expression: 
+    background: {fileID: 3984330771954307929, guid: 9089fa14bcce8154a9476457018c8cce, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "(\uACB0\uAD6D, \uCCB4\uC721\uBCF5\uC740 \uB3CC\uB824\uBC1B\uC9C0 \uBABB\uD55C
+      \uCC44, \uC77C\uC8FC\uC77C\uC774 \uC9C0\uB0AC\uB2E4.)"
+  - speaker: '[name]'
+    expression: 
+    background: {fileID: 3984330771954307929, guid: 9089fa14bcce8154a9476457018c8cce, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "(\uD654\uB098\uB294 \uAC10\uC815\uBCF4\uB2E4 \uBB34\uC5B8\uAC00 \uAC04\uC9C8\uAC04\uC9C8\uD55C
+      \uAE30\uBD84\uC774 \uBA3C\uC800 \uB4DC\uB294 \uAC74, \uC65C\uC77C\uAE4C.)"
+  - speaker: '   '
+    expression: 
+    background: {fileID: 3984330771954307929, guid: 9089fa14bcce8154a9476457018c8cce, type: 3}
+    fadeOut: 1
+    fadeIn: 1
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 1
+    animateKiriaAcrossAndHide: 0
+    text: "(\uC77C\uC8FC\uC77C \uB4A4.)"
+  - speaker: '[name]'
+    expression: 
+    background: {fileID: 3984330771954307929, guid: 9089fa14bcce8154a9476457018c8cce, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 1
+    text: ".. \uD0A4\uB9AC\uC544\uB2E4."
+  - speaker: '[name]'
+    expression: 
+    background: {fileID: 3984330771954307929, guid: 9089fa14bcce8154a9476457018c8cce, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "... \uBB50\uC9C0?"
+  - speaker: '[name]'
+    expression: 
+    background: {fileID: 3984330771954307929, guid: 9089fa14bcce8154a9476457018c8cce, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: ".... \uC798\uBABB \uBD24\uB098?"
+  - speaker: '[name]'
+    expression: 
+    background: {fileID: 8957324059118975939, guid: b8f21cba713169744ab837047a467d22, type: 3}
+    fadeOut: 1
+    fadeIn: 1
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: ".. \uADF8\uB7F0 \uC77C\uB3C4 \uC788\uC5C8\uB294\uB370, \uBB34\uC2A8 \uC77C
+      \uC788\uC5C8\uB098.."
+  - speaker: '[name]'
+    expression: 
+    background: {fileID: 8957324059118975939, guid: b8f21cba713169744ab837047a467d22, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 1
+    text: "\uC5B4..! \uD0A4\u2013"
+  - speaker: "\uD589\uC778"
+    expression: 
+    background: {fileID: 8957324059118975939, guid: b8f21cba713169744ab837047a467d22, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC5B4.. \uC800\uAE30, \uAD1C\uCC2E\uC73C\uC138\uC694\u2026?"
+  - speaker: '[name]'
+    expression: 
+    background: {fileID: 8957324059118975939, guid: b8f21cba713169744ab837047a467d22, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: ".. \uC800\uB3C4 \uC798 \uBAA8\uB974\uACA0\uC5B4\uC694. \uC624\uB298 \uBC24
+      \uC7A0\uC740 \uB2E4 \uC7A4\uB124\uC694."
+  - speaker: '[name]'
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 1
+    fadeIn: 1
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uB108\uB124, \uD0A4\uB9AC\uC544 \uCE5C\uAD6C \uB9DE\uC9C0?"
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CA"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uBB50\uC57C, \uADF8\uB54C \uAC54\uC796\uC544?"
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CE"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC65C, \uCC28\uC600\uC5B4?"
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CB"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC57C\u2026!"
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CC"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uB9DE\uAE34 \uD55C\uB370, \uC65C?"
+  - speaker: '[name]'
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC544\uB2C8, \uD0A4\uB9AC\uC544\uB791 \uCE5C\uD574\uC9C4 \uACB8 \uB108\uB124\uB791\uB3C4
+      \uCE5C\uD574\uC9C0\uBA74 \uC5B4\uB5A8\uAE4C \uC2F6\uC5B4\uC11C."
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CE"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC624, \uC804\uB7B5\uC801 \uD638\uAC10\uC791?"
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CB"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC57C\u2026!!!"
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CD"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uADF8\uB798, \uBB50. \uCE5C\uAD6C\uC758 \uCE5C\uAD6C\uB294 \uCE5C\uAD6C\uB77C\uB358\uAC00,
+      \uBB50 \uADF8\uB7F0 \uB9D0 \uC788\uC796\uC544."
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CA"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC801\uC758 \uC801\uC740 \uCE5C\uAD6C\uB2E4\uACA0\uC9C0\u2026"
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CC"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uADFC\uB370, \uD2F0\uC154\uCE20\uC5D0 \uADF8\uAC70, \uC288\uC640\uD06C\uB9BC
+      \uC544\uB0D0?"
+  - speaker: '[name]'
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC751, \uB9DE\uB294\uB370?"
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CE"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC288\uC640\uD06C\uB9BC\uC744.. \uC548\uB2E4\uACE0? \uC9C4\uC9DC?"
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CE"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC790, \uC7A0\uAE50\uB9CC. \uB108, \uBB50 \uC880 \uBB3C\uC5B4\uBCF4\uC790."
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CE"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 1
+    fadeIn: 1
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC9C0, \uC9C4\uC9DC \uC798 \uC544\uB124.. \uC288\uC640\uD06C\uB9BC\uC774
+      1994\uB144\uC791 \uC2DC \uACF5\uC2DD \uC560\uB2C8\uBA54\uC774\uC158\uC5D0\uC11C
+      \uD64D\uBCF4\uB300\uC0AC\uB85C \uCC98\uC74C \uC624\uB9AC\uC9C0\uB110 \uCE90\uB9AD\uD130\uB85C
+      \uB098\uC654\uB2E4\uB294 \uAC70\uAE4C\uC9C0 \uC54C\uC796\uC544..! \uB108 \uBB50\uC57C?"
+  - speaker: '[name]'
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC544\uB2C8\u2026 \uADF8\uAC74 \uADF8\uB0E5 \uAD50\uC591.."
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CE"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC27F, \uC870\uC6A9."
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CD"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uADFC\uB370 \uBB50 \uBB3C\uC5B4\uBCF4\uACE0 \uC2F6\uC740 \uAC70\uB77C\uB3C4
+      \uC788\uC5B4? \uC544\uAE4C \uC804\uBD80\uD130 \uADF8\uB7F0 \uC5BC\uAD74\uC774\uB358\uB370?"
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CE"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uAD50\uC591\uC778\uC774\uB77C\uBA74 \uC5B8\uC81C\uB4E0 \uD658\uC601\uC774\uC57C.
+      \uBB50\uB4E0\uC9C0 \uBB3C\uC5B4\uBCF4\uB3C4\uB85D."
+  - speaker: '[name]'
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC544, \uADF8\uAC8C \uB9D0\uC774\uC57C.. \uD0A4\uB9AC\uC544, \uC5B4\uB5A4
+      \uC544\uC774\uC57C?"
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CB"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC544, \uBB50\uC57C. \uC9C4\uC9DC \uC0AC\uADC0\uB824\uACE0?!"
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CC"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC5D0.. \uC9C4\uC9DC..?"
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CE"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC74C, \uBB50.. \uC601\uC5B4 \uC9C4\uC9DC \uC798\uD558\uACE0, \uC911\uD559\uAD50
+      \uB54C\uBD80\uD130 \uB9CC\uC810\uC744 \uB193\uCE5C \uC801\uC774 \uAC70\uC758
+      \uC5C6\uB294 \uB370\uB2E4\uAC00, \uC0C1\uC7A5\uB3C4 \uC5C4\uCCAD \uBC1B\uC558\uACE0,
+      \uC911\uD559\uAD50 \uB54C\uB791\uC740 \uC9C0\uAE08\uC774\uB791 \uC5C4\uCCAD
+      \uB2E4\uB974\uAC8C \uC870\uC6A9\uD558\uACE0 \uB0A0\uCE74\uB85C\uC6E0\uB358
+      \uAC70 \uC815\uB3C4?"
+  - speaker: '[name]'
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uC815\uB9D0..? \uC0C1\uC0C1\uC774 \uC548 \uAC00\uB294\uB370."
+  - speaker: "\uC5D1\uC2A4\uD2B8\uB77CE"
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: "\uADF8\uB807\uC9C0? \uB098\uB3C4 \uC880 \uB180\uB790\uC5B4."
+  - speaker: '[name]'
+    expression: 
+    background: {fileID: -264734015720087166, guid: 2dbbd53c21269b24c87a04c237b03adf, type: 3}
+    fadeOut: 0
+    fadeIn: 0
+    overlaySprite: {fileID: 0}
+    promptForPlayerName: 0
+    animateKiriaAcrossAndHide: 0
+    text: .....
   dialogue_count: 0
   typingSpeed: 0.025
   backgroundFadeDuration: 1.5
@@ -489,6 +1186,8 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  chapterEndFadeDuration: 1.5
+  chapterEndHoldDuration: 2
   scriptId: practice
   quickSlot: 1
 --- !u!1 &369427192
@@ -766,6 +1465,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 861277344}
   m_CullTransparentMesh: 1
+--- !u!1 &970505934
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 970505935}
+  - component: {fileID: 970505937}
+  - component: {fileID: 970505936}
+  m_Layer: 0
+  m_Name: character_extraE
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &970505935
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 970505934}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1950126036}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 1000, y: 302}
+  m_SizeDelta: {x: 435.9127, y: 1136.571}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &970505936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 970505934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 5834625334025167073, guid: 315d0592758a13e4ca4537d7c7ccb8fc, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &970505937
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 970505934}
+  m_CullTransparentMesh: 1
 --- !u!1 &1042446328
 GameObject:
   m_ObjectHideFlags: 0
@@ -778,7 +1552,7 @@ GameObject:
   - component: {fileID: 1042446331}
   - component: {fileID: 1042446330}
   m_Layer: 0
-  m_Name: character_extra
+  m_Name: character_extraA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -800,8 +1574,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 960, y: 404.33655}
-  m_SizeDelta: {x: 725.9312, y: 1253.8127}
+  m_AnchoredPosition: {x: 1000, y: 302}
+  m_SizeDelta: {x: 435.9127, y: 1136.571}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1042446330
 MonoBehaviour:
@@ -823,7 +1597,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3636462211462902405, guid: 11e818bec528c0841969450031650a30, type: 3}
+  m_Sprite: {fileID: -5819287827465550614, guid: b8c49d9147cb70d42af56f6cb21d0fdb, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1089,6 +1863,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1429417591}
   m_CullTransparentMesh: 1
+--- !u!1 &1558670672
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1558670673}
+  - component: {fileID: 1558670675}
+  - component: {fileID: 1558670674}
+  m_Layer: 0
+  m_Name: character_extraC
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &1558670673
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1558670672}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1950126036}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 1000, y: 302}
+  m_SizeDelta: {x: 435.9127, y: 1136.571}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1558670674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1558670672}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -2441185079740398901, guid: 30eaa3fb340c738419a37eb55147a313, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1558670675
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1558670672}
+  m_CullTransparentMesh: 1
 --- !u!1 &1580735522
 GameObject:
   m_ObjectHideFlags: 0
@@ -1227,6 +2076,81 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!1 &1614933372
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1614933373}
+  - component: {fileID: 1614933375}
+  - component: {fileID: 1614933374}
+  m_Layer: 0
+  m_Name: character_extraD
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &1614933373
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1614933372}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1950126036}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 1000, y: 302}
+  m_SizeDelta: {x: 435.9127, y: 1136.571}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1614933374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1614933372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 6512683023237413404, guid: 33d31b4a02d5b6047bbb48080877a90c, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1614933375
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1614933372}
+  m_CullTransparentMesh: 1
 --- !u!1 &1698660605
 GameObject:
   m_ObjectHideFlags: 0
@@ -1573,8 +2497,87 @@ Transform:
   m_Children:
   - {fileID: 1429417592}
   - {fileID: 1042446329}
+  - {fileID: 1977642259}
+  - {fileID: 1558670673}
+  - {fileID: 1614933373}
+  - {fileID: 970505935}
   m_Father: {fileID: 353844356}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1977642258
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1977642259}
+  - component: {fileID: 1977642261}
+  - component: {fileID: 1977642260}
+  m_Layer: 0
+  m_Name: character_extraB
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &1977642259
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1977642258}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1950126036}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 1000, y: 302}
+  m_SizeDelta: {x: 435.9127, y: 1136.571}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1977642260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1977642258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -1844997993871235685, guid: 7ac515f9c8f94f24092850ac7fa252fd, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1977642261
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1977642258}
+  m_CullTransparentMesh: 1
 --- !u!1 &2061453383
 GameObject:
   m_ObjectHideFlags: 0

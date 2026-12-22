@@ -86,6 +86,7 @@ namespace VN.Save
         public const int CurrentVersion = 1;
         public const int SlotCount = 20;
         public const int AutoSaveSlot = 0;   // 0번은 자동 저장용으로 예약
+        public const string PlayerNamePreferenceKey = "VisualNovelPlayerName_v2";
 
         static string Dir => Application.persistentDataPath;
         static string SlotPath(int slot)  => Path.Combine(Dir, $"save_{slot:00}.json");
@@ -137,6 +138,24 @@ namespace VN.Save
         {
             if (File.Exists(SlotPath(slot)))  File.Delete(SlotPath(slot));
             if (File.Exists(ThumbPath(slot))) File.Delete(ThumbPath(slot));
+        }
+
+        public static void ResetPlayerName(params string[] legacyScriptIds)
+        {
+            PlayerPrefs.DeleteKey(PlayerNamePreferenceKey);
+
+            if (legacyScriptIds != null)
+            {
+                foreach (string scriptId in legacyScriptIds)
+                {
+                    if (!string.IsNullOrEmpty(scriptId))
+                    {
+                        PlayerPrefs.DeleteKey($"PlayerName_{scriptId}_v2");
+                    }
+                }
+            }
+
+            PlayerPrefs.Save();
         }
 
         /// <summary>슬롯 UI용 썸네일 로드 (없으면 null). 사용 후 Destroy 해주세요.</summary>

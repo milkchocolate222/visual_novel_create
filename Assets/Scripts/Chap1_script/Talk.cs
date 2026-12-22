@@ -21,6 +21,12 @@ public class DialogueLine
     public bool fadeOut;
     [Tooltip("새 배경을 페이드 인합니다.")]
     public bool fadeIn;
+    [Tooltip("이 대사 동안 캐릭터 옆에 표시할 스프라이트입니다.")]
+    public Sprite overlaySprite;
+    [Tooltip("이 대사를 다 표시한 뒤 주인공 이름을 처음 한 번 입력받습니다.")]
+    public bool promptForPlayerName;
+    [Tooltip("키리아 스탠딩을 왼쪽에 표시한 뒤 오른쪽으로 이동하고 사라지게 합니다.")]
+    public bool animateKiriaAcrossAndHide;
     [TextArea(2, 4)]
     public string text;          // 대사 내용
 }
@@ -99,6 +105,12 @@ public class Talk : MonoBehaviour, IPointerDownHandler
     public float backgroundFadeHoldDuration = 0.4f;
     public AnimationCurve backgroundFadeCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
     private Coroutine backgroundFadeCoroutine;
+    [Header("챕터 종료")]
+    [Min(0f)]
+    public float chapterEndFadeDuration = 1.5f;
+    [Min(0f)]
+    public float chapterEndHoldDuration = 2f;
+    private bool isChapterEnding = false;
 
     [Header("저장 설정")]
     public string scriptId = "practice"; // 이 대사 스크립트의 이름표
@@ -106,10 +118,29 @@ public class Talk : MonoBehaviour, IPointerDownHandler
 
     private int shownIndex = -1;         // 지금 화면에 나온 대사의 번호 (-1 = 아직 없음)
     private float playTime = 0f;
+    private Image dialogueIllustration;
+    private RectTransform dialogueIllustrationParent;
+    private InputField playerNameInputField;
+    private GameObject playerNameInputObject;
+    private Coroutine playerNameSubmitCoroutine;
+    private Coroutine characterActionCoroutine;
+    private bool isAwaitingPlayerName = false;
+    private bool isNamePromptForLoadedLine = false;
+    private string playerName = "";
 
     IEnumerator Start()
     {
         BindDialogueUIToggle();
+        playerName = PlayerPrefs.GetString(GetPlayerNamePreferenceKey(), "");
+        if (string.IsNullOrEmpty(playerName))
+        {
+            playerName = PlayerPrefs.GetString($"PlayerName_{scriptId}_v2", "");
+            if (!string.IsNullOrEmpty(playerName))
+            {
+                PlayerPrefs.SetString(GetPlayerNamePreferenceKey(), playerName);
+                PlayerPrefs.Save();
+            }
+        }
         if (backgroundSpriteRenderer != null && backgroundSpriteRenderer.sprite != null)
         {
             ApplyBackgroundWorldSize(backgroundSpriteRenderer.sprite);
@@ -203,7 +234,10 @@ public class Talk : MonoBehaviour, IPointerDownHandler
 
         if (Keyboard.current != null)
         {
-            if (Keyboard.current.spaceKey.wasPressedThisFrame) HandleInput();
+            if (!isAwaitingPlayerName && Keyboard.current.spaceKey.wasPressedThisFrame)
+            {
+                HandleInput();
+            }
 
             // 테스트용 단축키
             if (Keyboard.current.f5Key.wasPressedThisFrame) QuickSave();
@@ -229,7 +263,7 @@ public class Talk : MonoBehaviour, IPointerDownHandler
     // 입력(클릭/스페이스) 처리
     private void HandleInput()
     {
-        if (isTransitioning) return;
+        if (isTransitioning || isAwaitingPlayerName || isChapterEnding) return;
 
         // 1. 글자가 나오는 중일 때 클릭하면 문장을 바로 다 채움 (스킵)
         if (isTyping)
@@ -239,8 +273,169 @@ public class Talk : MonoBehaviour, IPointerDownHandler
         // 2. 글자 출력이 끝났을 때 클릭하면 다음 대사로 진행
         else
         {
-            AdvanceDialogue();
+            if (shownIndex == lines.Length - 1)
+            {
+                StartCoroutine(EndChapter());
+            }
+            else
+            {
+                AdvanceDialogue();
+            }
         }
+    }
+
+    private void ShowPlayerNamePrompt()
+    {
+        if (playerNameInputField == null && !CreatePlayerNameInput()) return;
+
+        isAwaitingPlayerName = true;
+        ScriptText_dialogue.text = "이름을 입력하세요.";
+        playerNameInputField.text = "";
+        playerNameInputObject.SetActive(true);
+        playerNameInputObject.transform.SetAsLastSibling();
+        playerNameInputField.Select();
+        playerNameInputField.ActivateInputField();
+        playerNameInputField.selectionAnchorPosition = 0;
+        playerNameInputField.selectionFocusPosition = playerNameInputField.text.Length;
+    }
+
+    private bool CreatePlayerNameInput()
+    {
+        Transform parent = dialogueBox != null ? dialogueBox.transform : null;
+        if (parent == null && ScriptText_dialogue != null && ScriptText_dialogue.canvas != null)
+        {
+            parent = ScriptText_dialogue.canvas.transform;
+        }
+
+        if (!(parent is RectTransform))
+        {
+            Debug.LogError("[이름 입력] 이름 입력창을 배치할 Canvas 또는 대화창이 없어요.");
+            return false;
+        }
+
+        GameObject inputObject = new GameObject(
+            "Player Name Input",
+            typeof(RectTransform),
+            typeof(CanvasRenderer),
+            typeof(Image));
+        inputObject.SetActive(false);
+        inputObject.transform.SetParent(parent, false);
+
+        RectTransform inputRect = inputObject.GetComponent<RectTransform>();
+        inputRect.anchorMin = new Vector2(0.5f, 0.5f);
+        inputRect.anchorMax = new Vector2(0.5f, 0.5f);
+        inputRect.anchoredPosition = new Vector2(0f, -100f);
+        inputRect.sizeDelta = new Vector2(650f, 84f);
+
+        Image background = inputObject.GetComponent<Image>();
+        background.color = new Color(0.08f, 0.08f, 0.08f, 0.95f);
+
+        Text inputText = CreatePlayerNameInputText(
+            "Text",
+            inputObject.transform,
+            "",
+            Color.white);
+        Text placeholder = CreatePlayerNameInputText(
+            "Placeholder",
+            inputObject.transform,
+            "이름을 입력하고 Enter를 누르세요",
+            new Color(1f, 1f, 1f, 0.6f));
+
+        InputField inputField = inputObject.AddComponent<InputField>();
+        inputField.targetGraphic = background;
+        inputField.textComponent = inputText;
+        inputField.placeholder = placeholder;
+        inputField.lineType = InputField.LineType.SingleLine;
+        inputField.contentType = InputField.ContentType.Standard;
+        inputField.characterLimit = 6;
+        inputField.onSubmit.AddListener(QueueConfirmPlayerName);
+
+        playerNameInputObject = inputObject;
+        playerNameInputField = inputField;
+        return true;
+    }
+
+    private Text CreatePlayerNameInputText(
+        string objectName,
+        Transform parent,
+        string initialText,
+        Color color)
+    {
+        GameObject textObject = new GameObject(
+            objectName,
+            typeof(RectTransform),
+            typeof(CanvasRenderer),
+            typeof(Text));
+        textObject.transform.SetParent(parent, false);
+
+        RectTransform textRect = textObject.GetComponent<RectTransform>();
+        textRect.anchorMin = Vector2.zero;
+        textRect.anchorMax = Vector2.one;
+        textRect.offsetMin = new Vector2(18f, 6f);
+        textRect.offsetMax = new Vector2(-18f, -6f);
+
+        Text text = textObject.GetComponent<Text>();
+        text.font = ScriptText_dialogue.font;
+        text.fontSize = 34;
+        text.alignment = TextAnchor.MiddleLeft;
+        text.color = color;
+        text.text = initialText;
+        text.raycastTarget = false;
+        return text;
+    }
+
+    private void QueueConfirmPlayerName(string submittedName)
+    {
+        if (!isAwaitingPlayerName || playerNameSubmitCoroutine != null) return;
+        playerNameSubmitCoroutine = StartCoroutine(ConfirmPlayerNameAfterInput(submittedName));
+    }
+
+    private void ConfirmPlayerName(string submittedName)
+    {
+        if (!isAwaitingPlayerName || playerNameInputField == null) return;
+
+        string enteredName = submittedName.Trim();
+        if (string.IsNullOrEmpty(enteredName))
+        {
+            playerNameInputField.text = "";
+            playerNameInputField.ActivateInputField();
+            return;
+        }
+
+        playerName = enteredName;
+        PlayerPrefs.SetString(GetPlayerNamePreferenceKey(), playerName);
+        PlayerPrefs.Save();
+
+        isAwaitingPlayerName = false;
+        playerNameInputObject.SetActive(false);
+        if (isNamePromptForLoadedLine)
+        {
+            isNamePromptForLoadedLine = false;
+            currentLine = ResolvePlayerName(lines[shownIndex].text);
+            ScriptText_dialogue.text = "";
+            typingCoroutine = StartCoroutine(TypeDialogue(currentLine));
+            SaveAutosave();
+            return;
+        }
+
+        AdvanceDialogue();
+    }
+
+    private IEnumerator ConfirmPlayerNameAfterInput(string submittedName)
+    {
+        yield return null;
+        playerNameSubmitCoroutine = null;
+        ConfirmPlayerName(submittedName);
+    }
+
+    private string GetPlayerNamePreferenceKey()
+    {
+        return SaveManager.PlayerNamePreferenceKey;
+    }
+
+    private string ResolvePlayerName(string line)
+    {
+        return string.IsNullOrEmpty(line) ? "" : line.Replace("[name]", playerName);
     }
 
     private void AdvanceDialogue()
@@ -251,8 +446,24 @@ public class Talk : MonoBehaviour, IPointerDownHandler
             return;
         }
 
+        if (string.IsNullOrEmpty(playerName) &&
+            shownIndex >= 0 &&
+            lines[shownIndex].promptForPlayerName)
+        {
+            ShowPlayerNamePrompt();
+            return;
+        }
+
+        if (string.IsNullOrEmpty(playerName) &&
+            !string.IsNullOrEmpty(lines[dialogue_count].text) &&
+            lines[dialogue_count].text.Contains("[name]"))
+        {
+            ShowPlayerNamePrompt();
+            return;
+        }
+
         shownIndex = dialogue_count;
-        currentLine = lines[shownIndex].text;
+        currentLine = ResolvePlayerName(lines[shownIndex].text);
 
         if (typingCoroutine != null)
         {
@@ -278,6 +489,64 @@ public class Talk : MonoBehaviour, IPointerDownHandler
         }
 
         SaveAutosave();
+    }
+
+    private IEnumerator EndChapter()
+    {
+        isChapterEnding = true;
+        isTransitioning = true;
+        SaveAutosave();
+
+        SetCharacterVisibility("");
+        if (dialogueIllustration != null)
+        {
+            dialogueIllustration.gameObject.SetActive(false);
+        }
+
+        if (ScriptText_name != null) ScriptText_name.text = "";
+        if (ScriptText_dialogue != null) ScriptText_dialogue.text = "챕터 2에서 계속";
+
+        SetBackgroundFadeAlpha(0f);
+        Color dialogueColor = ScriptText_dialogue != null
+            ? ScriptText_dialogue.color
+            : Color.white;
+        dialogueColor.a = 0f;
+        if (ScriptText_dialogue != null) ScriptText_dialogue.color = dialogueColor;
+
+        float elapsed = 0f;
+        while (elapsed < chapterEndFadeDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / chapterEndFadeDuration);
+            float fadeT = backgroundFadeCurve != null && backgroundFadeCurve.length > 0
+                ? backgroundFadeCurve.Evaluate(t)
+                : t;
+
+            SetBackgroundFadeAlpha(fadeT);
+            if (ScriptText_dialogue != null)
+            {
+                dialogueColor.a = fadeT;
+                ScriptText_dialogue.color = dialogueColor;
+            }
+
+            yield return null;
+        }
+
+        SetBackgroundFadeAlpha(1f);
+        if (ScriptText_dialogue != null)
+        {
+            ScriptText_dialogue.text = "챕터 2에서 계속";
+            dialogueColor.a = 1f;
+            ScriptText_dialogue.color = dialogueColor;
+        }
+
+        if (chapterEndHoldDuration > 0f)
+        {
+            yield return new WaitForSecondsRealtime(chapterEndHoldDuration);
+        }
+
+        SaveAutosave();
+        SceneManager.LoadScene(mainMenuSceneName);
     }
 
     private IEnumerator PresentLine(int index)
@@ -370,8 +639,19 @@ public class Talk : MonoBehaviour, IPointerDownHandler
 
         if (clearFadePanel) SetBackgroundFadeAlpha(0f);
 
-        ScriptText_name.text = speaker;
+        string resolvedSpeaker = ResolvePlayerName(speaker);
+        ScriptText_name.text = resolvedSpeaker;
         SetCharacterVisibility(speaker);
+        SetDialogueIllustration(line, speaker, index);
+
+        if (!restoreBackground && line.animateKiriaAcrossAndHide)
+        {
+            if (characterActionCoroutine != null)
+            {
+                StopCoroutine(characterActionCoroutine);
+            }
+            characterActionCoroutine = StartCoroutine(AnimateKiriaAcrossAndHide());
+        }
 
         bool found = false;
         if (characters != null)
@@ -391,6 +671,152 @@ public class Talk : MonoBehaviour, IPointerDownHandler
         if (speaker != "" && !found)
         {
             Debug.LogWarning($"[대사] {index}번 대사의 '{speaker}'가 캐릭터 목록에 없어요. 이름이 같은지 확인해 주세요.");
+        }
+    }
+
+    private void SetDialogueIllustration(DialogueLine line, string speaker, int index)
+    {
+        if (line.overlaySprite == null)
+        {
+            if (dialogueIllustration != null) dialogueIllustration.gameObject.SetActive(false);
+            return;
+        }
+
+        CharacterEntry speakerCharacter = null;
+        if (characters != null)
+        {
+            foreach (CharacterEntry character in characters)
+            {
+                if (character.speaker == speaker && character.root != null)
+                {
+                    speakerCharacter = character;
+                    break;
+                }
+            }
+        }
+
+        if (speakerCharacter == null)
+        {
+            Debug.LogWarning($"[대사] {index}번 대사의 스프라이트를 표시할 '{speaker}' 캐릭터 오브젝트가 없어요.");
+            if (dialogueIllustration != null) dialogueIllustration.gameObject.SetActive(false);
+            return;
+        }
+
+        RectTransform parent = speakerCharacter.root.GetComponent<RectTransform>();
+        if (parent == null)
+        {
+            Debug.LogWarning($"[대사] {index}번 대사의 '{speaker}' 오브젝트에 RectTransform이 없어 스프라이트를 표시할 수 없어요.");
+            if (dialogueIllustration != null) dialogueIllustration.gameObject.SetActive(false);
+            return;
+        }
+
+        if (dialogueIllustration == null)
+        {
+            GameObject illustrationObject = new GameObject(
+                "Dialogue Illustration",
+                typeof(RectTransform),
+                typeof(CanvasRenderer),
+                typeof(Image));
+            dialogueIllustration = illustrationObject.GetComponent<Image>();
+            dialogueIllustration.raycastTarget = false;
+        }
+
+        if (dialogueIllustrationParent != parent)
+        {
+            dialogueIllustration.rectTransform.SetParent(parent, false);
+            dialogueIllustrationParent = parent;
+        }
+
+        RectTransform illustrationTransform = dialogueIllustration.rectTransform;
+        illustrationTransform.anchorMin = new Vector2(0.5f, 0.5f);
+        illustrationTransform.anchorMax = new Vector2(0.5f, 0.5f);
+        illustrationTransform.anchoredPosition = Vector2.zero;
+        illustrationTransform.sizeDelta = new Vector2(220f, 160f);
+        dialogueIllustration.sprite = line.overlaySprite;
+        dialogueIllustration.preserveAspect = true;
+        dialogueIllustration.gameObject.SetActive(true);
+    }
+
+    private IEnumerator AnimateKiriaAcrossAndHide()
+    {
+        CharacterEntry kiria = null;
+        if (characters != null)
+        {
+            foreach (CharacterEntry character in characters)
+            {
+                if (character.speaker == "키리아")
+                {
+                    kiria = character;
+                    break;
+                }
+            }
+        }
+
+        if (kiria == null || kiria.root == null)
+        {
+            Debug.LogWarning("[대사] 키리아 스탠딩을 찾을 수 없어요.");
+            characterActionCoroutine = null;
+            yield break;
+        }
+
+        RectTransform kiriaRect = kiria.root.GetComponent<RectTransform>();
+        if (kiriaRect == null)
+        {
+            Debug.LogWarning("[대사] 키리아 스탠딩에 RectTransform이 없어요.");
+            characterActionCoroutine = null;
+            yield break;
+        }
+
+        kiria.root.SetActive(true);
+        float y = kiriaRect.anchoredPosition.y;
+        kiriaRect.anchoredPosition = new Vector2(-700f, y);
+
+        float duration = 1.5f;
+        float elapsed = 0f;
+        Vector2 start = new Vector2(-700f, y);
+        Canvas canvas = kiriaRect.GetComponentInParent<Canvas>();
+        float canvasWidth = 1920f;
+        if (canvas != null)
+        {
+            RectTransform canvasRect = canvas.transform as RectTransform;
+            if (canvasRect != null)
+            {
+                canvasWidth = canvasRect.rect.width;
+            }
+        }
+        float exitRight = canvasWidth * 0.5f + kiriaRect.rect.width * 2f;
+        Vector2 end = new Vector2(exitRight, y);
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+            float easedT = t * t * (3f - 2f * t);
+            kiria.root.SetActive(true);
+            Vector2 position = Vector2.Lerp(start, end, easedT);
+            position.y += Mathf.Sin(t * Mathf.PI * 8f) * 18f;
+            kiriaRect.anchoredPosition = position;
+            kiriaRect.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(t * Mathf.PI * 8f) * 1.5f);
+            yield return null;
+        }
+
+        kiriaRect.anchoredPosition = end;
+        kiriaRect.localRotation = Quaternion.identity;
+        kiria.root.SetActive(false);
+        characterActionCoroutine = null;
+    }
+
+    private void HideCharacter(string speaker)
+    {
+        if (characters == null) return;
+
+        foreach (CharacterEntry character in characters)
+        {
+            if (character.speaker == speaker && character.root != null)
+            {
+                character.root.SetActive(false);
+                break;
+            }
         }
     }
 
@@ -634,7 +1060,7 @@ public class Talk : MonoBehaviour, IPointerDownHandler
         // 상태 복원
         playTime = data.playTimeSeconds;
         shownIndex = data.lineIndex;
-        currentLine = lines[shownIndex].text;
+        currentLine = ResolvePlayerName(lines[shownIndex].text);
 
         // 화면 복원: 캐릭터/이름/표정/대사를 즉시 표시 (타이핑 연출 없이)
         ApplyLine(shownIndex, true, true);
@@ -642,6 +1068,14 @@ public class Talk : MonoBehaviour, IPointerDownHandler
 
         // 다음에 누르면 이어서 나올 대사 번호
         dialogue_count = (shownIndex + 1) % lines.Length;
+        if (string.IsNullOrEmpty(playerName) &&
+            (lines[shownIndex].promptForPlayerName ||
+             (!string.IsNullOrEmpty(lines[shownIndex].text) &&
+              lines[shownIndex].text.Contains("[name]"))))
+        {
+            isNamePromptForLoadedLine = true;
+            ShowPlayerNamePrompt();
+        }
 
         Debug.Log($"[불러오기] 슬롯 {slot} 불러오기 완료 (대사 {shownIndex}번)");
         return true;

@@ -34,6 +34,8 @@ public class Settingasdf : MonoBehaviour
 
     private void ResetProgress()
     {
+        SaveManager.ResetPlayerName("practice");
+
         for (int slot = 0; slot < SaveManager.SlotCount; slot++)
         {
             SaveManager.Delete(slot);
